@@ -83,7 +83,7 @@ export default config({
       schema: {
         heroTitle: fields.text({
           label: "메인 헤드라인",
-          defaultValue: "검증된 매물만 올립니다.",
+          defaultValue: "좋은 공간은, 확신에서 시작됩니다.",
         }),
         dealCount: fields.text({
           label: "누적 거래 표기",

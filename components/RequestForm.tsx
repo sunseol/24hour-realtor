@@ -151,7 +151,7 @@ export default function RequestForm() {
         <div className="wrap" style={{ display: "flex", alignItems: "center" }}>
           <a className="logo" href="/">24</a>
           <div className="head-right">
-            <a className="nl" href="/">{t.back}</a>
+            <a className="nl request-back" href="/">{t.back}</a>
             <div className="lang">
               <button className={lang === "ko" ? "on" : ""} onClick={() => setLang("ko")}>KR</button>
               <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>

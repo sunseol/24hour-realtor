@@ -62,7 +62,7 @@ export async function getListings(): Promise<CMSListing[]> {
 export async function getSite(): Promise<SiteContent> {
   const site = await reader.singletons.site.read();
   return {
-    heroTitle: site?.heroTitle ?? "검증된 매물만 올립니다.",
+    heroTitle: site?.heroTitle ?? "좋은 공간은, 확신에서 시작됩니다.",
     dealCount: site?.dealCount ?? "1,842",
     disputeCount: site?.disputeCount ?? "0",
     responseMin: site?.responseMin ?? "9분",

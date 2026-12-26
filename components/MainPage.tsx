@@ -15,17 +15,17 @@ const T = {
     nav2: "인덱스",
     nav3: "문의",
     cta: "매물 알림 등록",
-    h1en: null,
+    intro: "한 사람의 일상에 어울리는 공간을, 충분히 살펴보고 소개합니다. 검증된 매물만 올립니다.",
+    eyebrow: "서울의 공간을 더 신중하게",
+    imageNote: "공간 이미지 · 매물 사진이 아닙니다",
+    viewMap: "매물 살펴보기",
     f1: "거래",
     f2: "분쟁",
     f3: "응답",
-    heroCta: "원하는 조건 등록 →",
     mT: "매물 지도",
     mH: "핀을 눌러 상세 확인",
     emptyI: "공개 매물 준비 중 — 조건 등록 시 가장 먼저 안내",
-    gT: "최근 거래",
-    gH: "2025 — 2026",
-    idxT: "인덱스 — 2026.10",
+    idxT: "매물 인덱스",
     th1: "No",
     th2: "위치",
     th3: "전용",
@@ -43,25 +43,24 @@ const T = {
     o3: "사무소",
     o4: "등록",
     o5: "공제",
-    foot: "© 2026 24부동산 · Hero photo: Unsplash · Map: © OpenStreetMap contributors",
-    capLoc: "SEOUL — GANGNAM",
+    foot: "© 2026 24부동산 · Photography: Unsplash · Map: © OpenStreetMap contributors",
   },
   en: {
     nav1: "Map",
     nav2: "Index",
     nav3: "Contact",
     cta: "Listing Alerts",
-    h1en: "Verified before listed.",
+    intro: "Spaces worth living in, selected with care and checked before we share them.",
+    eyebrow: "A considered way to find home",
+    imageNote: "Editorial image · Not an actual listing",
+    viewMap: "Explore listings",
     f1: "Deals",
     f2: "Disputes",
     f3: "Response",
-    heroCta: "Register your criteria →",
     mT: "Listings Map",
     mH: "Tap a pin for details",
     emptyI: "No public listings yet — register criteria to be first to know",
-    gT: "Recent Closings",
-    gH: "2025 — 2026",
-    idxT: "Index — Oct 2026",
+    idxT: "Property index",
     th1: "No",
     th2: "District",
     th3: "Area",
@@ -84,8 +83,7 @@ const T = {
     o3: "Office",
     o4: "License",
     o5: "Insured",
-    foot: "© 2026 24 Estate · Hero photo: Unsplash · Map: © OpenStreetMap contributors",
-    capLoc: "SEOUL — GANGNAM",
+    foot: "© 2026 24 Estate · Photography: Unsplash · Map: © OpenStreetMap contributors",
   },
 } as const;
 
@@ -122,27 +120,7 @@ export default function MainPage({
   const [lang, setLang] = useState<Lang>("ko");
   const t = T[lang];
   const [openId, setOpenId] = useState<string | null>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const chipRef = useRef<HTMLSpanElement>(null);
   const mapRef = useRef<HTMLElement>(null);
-
-  // DDP 시간대 그레이딩 (?t=시간 으로 강제 미리보기)
-  useEffect(() => {
-    const qp = new URLSearchParams(window.location.search).get("t");
-    const hr = qp !== null ? ((+qp) % 24 + 24) % 24 : new Date().getHours();
-    const mm =
-      qp !== null ? "00" : String(new Date().getMinutes()).padStart(2, "0");
-    let cls: string, label: string;
-    if (hr >= 5 && hr < 7) { cls = "dawn"; label = "DAWN"; }
-    else if (hr >= 7 && hr < 16) { cls = "day"; label = "DAY"; }
-    else if (hr >= 16 && hr < 18) { cls = "golden"; label = "GOLDEN"; }
-    else if (hr >= 18 && hr < 20) { cls = "dusk"; label = "DUSK"; }
-    else { cls = "night"; label = "NIGHT"; }
-    stageRef.current?.classList.add("ph-" + cls);
-    if (chipRef.current) {
-      chipRef.current.textContent = `DDP SEOUL — ${String(hr).padStart(2, "0")}:${mm} KST · ${label}`;
-    }
-  }, []);
 
   // 스크롤 리빌
   useEffect(() => {
@@ -199,26 +177,31 @@ export default function MainPage({
         </div>
       </header>
 
-      {/* HERO : DDP + 시간대 그레이딩 */}
       <section className="wrap hero">
-        <div className="hero-stage" ref={stageRef}>
+        <div className="hero-intro">
+          <div className="hero-copy rv">
+            <span className="eyebrow"><span className="eyebrow-line" /> {t.eyebrow}</span>
+            <h1>{lang === "ko" ? (site.heroTitle.includes(",") ? <>{site.heroTitle.split(",")[0]},<br /><em>{site.heroTitle.split(",").slice(1).join(",").trim()}</em></> : site.heroTitle) : <>Every home,<br /><em>considered.</em></>}</h1>
+          </div>
+          <div className="hero-aside rv">
+            <p>{t.intro}</p>
+            <a className="text-link" href="#map">{t.viewMap} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div className="hero-stage">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/ddp-day.jpg" alt="동대문디자인플라자(DDP) 전경 — Unsplash" />
-          <div className="hero-grade" />
+          <img src="/img/modern-house.jpg" alt="나무와 어우러진 현대적인 주택 외관" fetchPriority="high" />
+          <div className="hero-image-overlay">
+            <span className="hero-image-mark">24<span> / ESTATE</span></span>
+            <span className="hero-image-note">{t.imageNote}</span>
+          </div>
         </div>
-        <div className="hero-cap">
-          <span className="mono" ref={chipRef}>DDP SEOUL</span>
-          <span className="mono">DONGDAEMUN DESIGN PLAZA · ZAHA HADID, 2014</span>
-        </div>
-        <div className="hero-row">
-          <h1 className="rv">{lang === "ko" ? site.heroTitle : t.h1en}</h1>
-          <div className="hero-right rv">
-            <div className="facts">
-              <div><b>{site.dealCount}</b><span>{t.f1}</span></div>
-              <div><b>{site.disputeCount}</b><span>{t.f2}</span></div>
-              <div><b>{site.responseMin}</b><span>{t.f3}</span></div>
-            </div>
-            <a className="hero-cta" href="/request">{t.heroCta}</a>
+        <div className="hero-bottom">
+          <span className="hero-bottom-label">A MORE CONSIDERED WAY HOME <span>—</span> SEOUL</span>
+          <div className="facts">
+            <div><b>{site.dealCount}</b><span>{t.f1}</span></div>
+            <div><b>{site.disputeCount}</b><span>{t.f2}</span></div>
+            <div><b>{site.responseMin}</b><span>{t.f3}</span></div>
           </div>
         </div>
       </section>
@@ -238,7 +221,7 @@ export default function MainPage({
       <section className="wrap idx" id="idx">
         <div className="idx-head rv">
           <h2>{t.idxT}</h2>
-          <span className="mono">UPD 10.29</span>
+          <span className="mono">{String(listings.length).padStart(2, "0")} PROPERTIES</span>
         </div>
         {listings.length > 0 ? (
         <table>
@@ -254,7 +237,7 @@ export default function MainPage({
           </thead>
           <tbody>
             {listings.map((L) => (
-              <tr key={L.id} onClick={() => openFromTable(L.id)}>
+              <tr key={L.id} onClick={() => openFromTable(L.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFromTable(L.id); } }} tabIndex={0} aria-label={`${L.name}, ${L.price} — ${t.mH}`}>
                 <td className="thumb">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={L.img} alt="" />
@@ -286,7 +269,7 @@ export default function MainPage({
         <div className="proc-grid rv">
           {t.checks.map((label, i) => (
             <div key={i} className="proc-item">
-              <div className="pno">0{i + 1}</div>
+              <div className="pno">0{i + 1} / 04</div>
               {ICONS[i]}
               <h4>{label}</h4>
             </div>
@@ -315,7 +298,7 @@ export default function MainPage({
           </div>
           <div className="o-right">
             <div className="mono rv">{t.cLabel}</div>
-            <a className="mail rv" href="#">{site.email}</a>
+            <a className="mail rv" href={`mailto:${site.email}`}>{site.email}</a>
             <div className="o-meta rv">
               <div><span>{t.o1}</span><b>{site.phone}</b></div>
               <div><span>{t.o2}</span><b>{site.hours}</b></div>
