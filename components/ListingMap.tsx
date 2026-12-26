@@ -155,7 +155,12 @@ export default function ListingMap({
     if (!map || !openId) return;
     const Li = listings.find((x) => x.id === openId);
     if (!Li) return;
-    map.flyTo({ center: [Li.lng, Li.lat], zoom: 16, duration: 800 });
+    const mapHeight = map.getContainer().clientHeight;
+    const mobilePanel = window.matchMedia("(max-width: 900px)").matches;
+    const offset: [number, number] = mobilePanel
+      ? [0, -mapHeight * 0.31]
+      : [-Math.min(360, map.getContainer().clientWidth * 0.88) / 2, 0];
+    map.flyTo({ center: [Li.lng, Li.lat], offset, zoom: 16, duration: 800 });
     markersRef.current.forEach((m) => m.el.classList.toggle("sel", m.id === openId));
   }, [openId, listings]);
 
