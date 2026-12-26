@@ -261,7 +261,7 @@ export default function RequestForm({ email, officePhone }: { email: string; off
                     <select value={bMin} onChange={(e) => {
                       const next = Number(e.target.value);
                       setBMin(next);
-                      if (next > bMax) setBMax(next);
+                      if (next !== 0 && bMax !== 0 && next > bMax) setBMax(next);
                     }}>
                       {budget.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
@@ -271,7 +271,7 @@ export default function RequestForm({ email, officePhone }: { email: string; off
                     <select value={bMax} onChange={(e) => {
                       const next = Number(e.target.value);
                       setBMax(next);
-                      if (next < bMin) setBMin(next);
+                      if (next !== 0 && bMin !== 0 && next < bMin) setBMin(next);
                     }}>
                       {budget.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
