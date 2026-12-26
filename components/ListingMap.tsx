@@ -10,23 +10,23 @@ type Lang = "ko" | "en";
 
 const T = {
   ko: {
-    legend: "SEOUL — DDP · 동대문",
+    legend: "서울 · 매물 지도",
     s1: "전용면적",
     s2: "층 / 형태",
     s3: "방위",
     s4: "입주",
-    s5: "4중 문서 검증 완료",
-    s6: "이 매물 상담 문의",
+    s5: "데모 매물 · 실제 거래 불가",
+    s6: "매물 문의",
     pdfPreview: "PDF 미리보기",
     pdfDl: "PDF 다운로드",
   },
   en: {
-    legend: "SEOUL — Dongdaemun Design Plaza",
+    legend: "Seoul · Property map",
     s1: "Net Area",
     s2: "Floor / Type",
     s3: "Facing",
     s4: "Move-in",
-    s5: "4-document check passed",
+    s5: "Demo property · Not available for sale",
     s6: "Ask about this listing",
     pdfPreview: "Preview PDF",
     pdfDl: "Download PDF",
@@ -72,7 +72,6 @@ export default function ListingMap({
     map.on("error", (e) => {
       (window as unknown as Record<string, unknown>).__maplibreErr = String(e.error?.message || e.error || e);
     });
-    (window as unknown as Record<string, unknown>).__ddpMap = map;
     map.on("load", () => {
       const style = map.getStyle();
       for (const layer of style.layers) {
@@ -96,22 +95,6 @@ export default function ListingMap({
         }
       }
     });
-
-    // DDP 랜드마크 마커
-    const ddpEl = document.createElement("div");
-    ddpEl.className = "ddp-marker";
-    ddpEl.innerHTML = '<span class="dot"></span>';
-    const ddpPopup = new maplibregl.Popup({
-      closeButton: false,
-      closeOnClick: false,
-      offset: 14,
-      className: "estate-popup",
-    }).setHTML("동대문디자인플라자 (DDP)");
-    const ddpMarker = new maplibregl.Marker({ element: ddpEl })
-      .setLngLat(DDP)
-      .addTo(map);
-    ddpEl.addEventListener("mouseenter", () => ddpPopup.addTo(map));
-    ddpEl.addEventListener("mouseleave", () => ddpPopup.remove());
 
     // 배경 클릭 시 패널 닫기
     map.on("click", () => onOpen(null));
@@ -144,7 +127,7 @@ export default function ListingMap({
         closeOnClick: false,
         offset: 12,
         className: "estate-popup",
-      }).setHTML(`${Li.id} ${Li.name} · ${Li.price}`);
+      }).setText(`${Li.id} ${Li.name} · ${Li.price}`);
       el.addEventListener("mouseenter", () => popup.addTo(map));
       el.addEventListener("mouseleave", () => popup.remove());
       el.addEventListener("click", (e) => {
@@ -190,7 +173,7 @@ export default function ListingMap({
         </div>
         {open && (
           <div className="mp-body">
-            <div className="mp-id">{open.id} — {open.district}</div>
+            <div className="mp-id">{/^test[-_]/i.test(open.id) ? (lang === "ko" ? "데모 · 실제 매물 아님" : "Demo · Not a real listing") : `${open.id} — ${open.district}`}</div>
             <div className="mp-name">{open.name}</div>
             <div>
               <span className="mp-price">{open.price}</span>
@@ -204,7 +187,7 @@ export default function ListingMap({
               <div><span>{t.s3}</span><b>{open.dir}</b></div>
               <div><span>{t.s4}</span><b>{open.moveIn}</b></div>
             </div>
-            <div className="mp-note">✓ <span>{t.s5}</span></div>
+            {/^test[-_]/i.test(open.id) && <div className="mp-note"><span>{t.s5}</span></div>}
             <div className="mp-pdf">
               <a
                 className="mp-pdf-btn"
@@ -218,7 +201,7 @@ export default function ListingMap({
                 {t.pdfDl}
               </a>
             </div>
-            <a className="mp-cta" href="#contact">{t.s6}</a>
+            {!/^test[-_]/i.test(open.id) && <a className="mp-cta" href="#contact">{t.s6}</a>}
           </div>
         )}
       </aside>

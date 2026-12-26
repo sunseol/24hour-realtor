@@ -8,9 +8,9 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "24부동산 — 검증된 매물만 올립니다",
+  title: "24부동산 — 서울 매물 지도",
   description:
-    "서울의 프라이빗 부동산 인덱스. 문서로 검증된 매물, 24시간 상담. 원하는 조건을 등록하면 맞는 매물이 들어올 때 가장 먼저 보내드립니다.",
+    "서울 매물을 지도에서 살펴보고 조건을 등록하세요. 등록된 테스트 매물은 데모 데이터로 표시됩니다.",
 };
 
 export default function RootLayout({

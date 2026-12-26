@@ -42,6 +42,7 @@ export function ListingPdf({
   dateStr: string;
 }) {
   const st = STATUS[listing.status] ?? STATUS.live;
+  const isDemo = /^test[-_]/i.test(listing.id);
   return (
     <Document
       title={`24부동산 매물 요약 — ${listing.name}`}
@@ -54,7 +55,7 @@ export function ListingPdf({
             <Text style={S.brandTxt}>부동산 인덱스 — 매물 요약</Text>
           </View>
           <Text style={[S.pill, { color: st.color, borderColor: st.color }]}>
-            {st.label}
+            {isDemo ? "데모 · 실제 매물 아님" : st.label}
           </Text>
         </View>
 
@@ -90,7 +91,7 @@ export function ListingPdf({
           </View>
         </View>
 
-        <Text style={S.verify}>4중 문서 검증 완료 — 등기부 · 감정가 · 관리비 3개년 · 개발 계획</Text>
+        {isDemo && <Text style={S.verify}>테스트 데이터 · 실제 거래 가능한 매물이 아닙니다.</Text>}
 
         <View style={S.footer} fixed>
           <Text style={S.footTxt}>

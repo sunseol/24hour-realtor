@@ -7,9 +7,9 @@ type Lang = "ko" | "en";
 const T = {
   ko: {
     back: "← 메인으로",
-    label: "REQUEST — 매물 알림 등록",
-    h1: "원하는 조건을 등록하세요",
-    promise: "조건에 맞는 매물이 들어오면, 연락 채널로 가장 먼저 보내드립니다.",
+    label: "매물 문의",
+    h1: "원하는 조건을 알려주세요",
+    promise: "희망 조건을 정리해 이메일로 문의할 수 있습니다.",
     g1: "거래 방식",
     g2: "지역",
     g3: "유형",
@@ -32,24 +32,23 @@ const T = {
     areaOpts: ["무관", "59㎡ 이하", "59–84㎡", "84–135㎡", "135㎡ 이상"],
     channels: ["카카오톡", "문자", "전화"],
     phone: "카카오톡 ID 또는 전화번호",
-    go: "조건 등록하기",
-    pv: "등록 정보는 매물 매칭 목적으로만 사용됩니다.",
+    go: "이메일로 문의하기",
+    pv: "메일 앱에서 직접 보내야 문의가 전달됩니다. 이 페이지에는 정보가 저장되지 않습니다.",
     e1: "지역을 1개 이상 선택하세요",
     e2: "유형을 1개 이상 선택하세요",
     e3: "연락처를 입력하세요",
-    doneLabel: "RECEIVED",
-    doneT: "접수 완료",
-    doneS: "조건에 맞는 매물이 들어오면 가장 먼저 보내드립니다.",
+    doneLabel: "EMAIL DRAFT",
+    doneT: "메일 전송을 완료해 주세요",
+    doneS: "메일 앱에서 보내기를 눌러야 문의가 전달됩니다. 자동 접수되지 않습니다.",
+    doneLink: "메일 앱 다시 열기 →",
     doneB: "← 메인으로",
     foot: "© 2026 24부동산",
-    footTel: "02-511-0024 · 24H",
   },
   en: {
     back: "← Main",
-    label: "REQUEST — LISTING ALERTS",
-    h1: "Register what you are looking for",
-    promise:
-      "When a matching home arrives, you hear it first — on your channel.",
+    label: "PROPERTY INQUIRY",
+    h1: "Tell us what you are looking for",
+    promise: "Summarize your preferences and send them by email.",
     g1: "Deal Type",
     g2: "District",
     g3: "Property Type",
@@ -72,17 +71,17 @@ const T = {
     areaOpts: ["Any", "≤ 59㎡", "59–84㎡", "84–135㎡", "135㎡+"],
     channels: ["KakaoTalk", "Text", "Call"],
     phone: "KakaoTalk ID or phone number",
-    go: "Register Criteria",
-    pv: "Your details are used only for listing matches.",
+    go: "Compose email",
+    pv: "Send the message in your mail app. This page does not store your details.",
     e1: "Pick at least one district",
     e2: "Pick at least one type",
     e3: "Enter your contact",
-    doneLabel: "RECEIVED",
-    doneT: "Received",
-    doneS: "When a matching home arrives, you hear it first.",
+    doneLabel: "EMAIL DRAFT",
+    doneT: "Finish sending your email",
+    doneS: "Your request is not submitted until you send it from your mail app.",
+    doneLink: "Open mail app again →",
     doneB: "← Main",
     foot: "© 2026 24 Estate",
-    footTel: "02-511-0024 · 24H",
   },
 } as const;
 
@@ -92,7 +91,7 @@ const BUDGET: Record<string, string[]> = {
   "월세": ["무관", "~1천만", "1–3천만", "3–5천만", "5천만–1억", "1억+"],
 };
 
-export default function RequestForm() {
+export default function RequestForm({ email, officePhone }: { email: string; officePhone: string }) {
   const [lang, setLang] = useState<Lang>("ko");
   const t = T[lang];
 
@@ -113,6 +112,7 @@ export default function RequestForm() {
     phone: false,
   });
   const [echo, setEcho] = useState<string | null>(null);
+  const [draftHref, setDraftHref] = useState("");
 
   const budget = BUDGET[T.ko.trades[tradeIdx]];
 
@@ -135,7 +135,18 @@ export default function RequestForm() {
       types.map((i) => t.types[i]).join("/"),
       `${t.trades[tradeIdx]} ${budget[bMin]}~${budget[bMax]}`,
     ].join(" · ");
+    const body = [
+      `희망 조건 / Preferences: ${sel}`,
+      `전용면적 / Area: ${t.areaOpts[areaSel]}`,
+      `층 / Floor: ${t.floors[floorSel]}`,
+      `방위 / Facing: ${t.dirs[dirSel]}`,
+      `연락 채널 / Contact channel: ${t.channels[channel]}`,
+      `연락처 / Contact: ${phone.trim()}`,
+    ].join("\n");
+    const href = `mailto:${email}?subject=${encodeURIComponent("24부동산 매물 문의")}&body=${encodeURIComponent(body)}`;
     setEcho(sel);
+    setDraftHref(href);
+    window.location.href = href;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -244,13 +255,13 @@ export default function RequestForm() {
                   <div className="selwrap">
                     <span>{t.min}</span>
                     <select value={bMin} onChange={(e) => setBMin(+e.target.value)}>
-                      {budget.map((o) => <option key={o}>{o}</option>)}
+                      {budget.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
                   </div>
                   <div className="selwrap">
                     <span>{t.max}</span>
                     <select value={bMax} onChange={(e) => setBMax(+e.target.value)}>
-                      {budget.map((o) => <option key={o}>{o}</option>)}
+                      {budget.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
                   </div>
                 </div>
@@ -265,7 +276,7 @@ export default function RequestForm() {
                   <div className="selwrap">
                     <span>{t.area}</span>
                     <select value={areaSel} onChange={(e) => setAreaSel(+e.target.value)}>
-                      {t.areaOpts.map((o) => <option key={o}>{o}</option>)}
+                      {t.areaOpts.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
                   </div>
                 </div>
@@ -281,13 +292,13 @@ export default function RequestForm() {
                   <div className="selwrap">
                     <span>{t.floor}</span>
                     <select value={floorSel} onChange={(e) => setFloorSel(+e.target.value)}>
-                      {t.floors.map((o) => <option key={o}>{o}</option>)}
+                      {t.floors.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
                   </div>
                   <div className="selwrap">
                     <span>{t.dir}</span>
                     <select value={dirSel} onChange={(e) => setDirSel(+e.target.value)}>
-                      {t.dirs.map((o) => <option key={o}>{o}</option>)}
+                      {t.dirs.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
                   </div>
                 </div>
@@ -327,14 +338,12 @@ export default function RequestForm() {
           </>
         ) : (
           <section className="done-box">
-            <svg viewBox="0 0 80 80" fill="none" stroke="#2e6e4e" strokeWidth="2.4" strokeLinecap="round">
-              <circle cx="40" cy="40" r="36" />
-              <path d="M25 41.5 35.5 52 55 30" />
-            </svg>
+
             <div className="mono">{t.doneLabel}</div>
             <h2>{t.doneT}</h2>
             <div className="echo">{echo}</div>
             <p className="promise">{t.doneS}</p>
+            <a className="back" href={draftHref}>{t.doneLink}</a>
             <a className="back" href="/">{t.doneB}</a>
           </section>
         )}
@@ -343,7 +352,7 @@ export default function RequestForm() {
       <footer className="site-footer">
         <div className="wrap">
           <span className="mono">{t.foot}</span>
-          <span className="mono">{t.footTel}</span>
+          <span className="mono">{officePhone}</span>
         </div>
       </footer>
     </>

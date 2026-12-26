@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { STATUS_LABEL } from "@/lib/listings";
 import type { CMSListing, SiteContent } from "@/lib/content";
 
@@ -11,104 +11,42 @@ type Lang = "ko" | "en";
 
 const T = {
   ko: {
-    nav1: "지도",
-    nav2: "인덱스",
-    nav3: "문의",
-    cta: "매물 알림 등록",
-    intro: "한 사람의 일상에 어울리는 공간을, 충분히 살펴보고 소개합니다. 검증된 매물만 올립니다.",
-    eyebrow: "서울의 공간을 더 신중하게",
-    imageNote: "공간 이미지 · 매물 사진이 아닙니다",
-    viewMap: "매물 살펴보기",
-    f1: "거래",
-    f2: "분쟁",
-    f3: "응답",
-    mT: "매물 지도",
-    mH: "핀을 눌러 상세 확인",
-    emptyI: "공개 매물 준비 중 — 조건 등록 시 가장 먼저 안내",
-    idxT: "매물 인덱스",
-    th1: "No",
-    th2: "위치",
-    th3: "전용",
-    th4: "금액",
-    th5: "상태",
-    pT: "4중 검증",
-    pH: "4-CHECK",
+    nav1: "지도", nav2: "매물", nav3: "문의", cta: "매물 문의",
+    eyebrow: "서울 · 매물 탐색",
+    intro: "위치를 살펴보고, 조건을 비교하고, 궁금한 점은 직접 문의하세요.",
+    viewMap: "지도로 살펴보기", listingCount: "공개 매물", demoCount: "데모 매물",
+    demoNotice: "현재 등록된 매물은 테스트 데이터입니다. 실제 거래 가능한 매물이 아닙니다.",
+    demoBadge: "데모 · 실제 매물 아님", noListings: "아직 공개된 매물이 없습니다.",
+    allListings: "매물 목록 보기", mT: "지도에서 찾기",
+    mH: "매물 카드를 선택하면 지도에서 위치를 확인할 수 있습니다.",
+    emptyI: "공개 매물 준비 중 — 조건을 적어 문의할 수 있습니다.",
+    idxT: "매물 목록", th1: "No", th2: "위치", th3: "전용", th4: "금액", th5: "상태",
+    pT: "매물 확인 항목", pH: "문의 전 확인할 자료",
     checks: ["등기부 등본", "감정가 대조", "관리비 3개년", "개발 계획 확인"],
-    bT: "매물 알림",
-    bS: "조건에 맞는 매물이 들어오면 가장 먼저 보내드립니다.",
-    bBtn: "조건 등록하기 →",
-    cLabel: "CONTACT",
-    o1: "전화",
-    o2: "운영",
-    o3: "사무소",
-    o4: "등록",
-    o5: "공제",
-    foot: "© 2026 24부동산 · Photography: Unsplash · Map: © OpenStreetMap contributors",
+    bT: "매물 문의", bS: "희망 조건을 정리하고 이메일로 문의하세요.",
+    bBtn: "문의 작성하기 →", cLabel: "문의",
+    o1: "전화", o2: "운영", o3: "사무소", o4: "등록", o5: "공제",
+    foot: "© 2026 24부동산 · Map: © OpenStreetMap contributors",
   },
   en: {
-    nav1: "Map",
-    nav2: "Index",
-    nav3: "Contact",
-    cta: "Listing Alerts",
-    intro: "Spaces worth living in, selected with care and checked before we share them.",
-    eyebrow: "A considered way to find home",
-    imageNote: "Editorial image · Not an actual listing",
-    viewMap: "Explore listings",
-    f1: "Deals",
-    f2: "Disputes",
-    f3: "Response",
-    mT: "Listings Map",
-    mH: "Tap a pin for details",
-    emptyI: "No public listings yet — register criteria to be first to know",
-    idxT: "Property index",
-    th1: "No",
-    th2: "District",
-    th3: "Area",
-    th4: "Price",
-    th5: "Status",
-    pT: "Four Checks",
-    pH: "4-CHECK",
-    checks: [
-      "Registry Copy",
-      "Appraisal Match",
-      "Dues · 3 Years",
-      "Development Plans",
-    ],
-    bT: "Listing Alerts",
-    bS: "When a matching home arrives, you hear it first.",
-    bBtn: "Register Criteria →",
-    cLabel: "CONTACT",
-    o1: "Phone",
-    o2: "Hours",
-    o3: "Office",
-    o4: "License",
-    o5: "Insured",
-    foot: "© 2026 24 Estate · Photography: Unsplash · Map: © OpenStreetMap contributors",
+    nav1: "Map", nav2: "Listings", nav3: "Contact", cta: "Inquire",
+    eyebrow: "Seoul · Property search",
+    intro: "Explore locations, compare the details, and get in touch when you have a question.",
+    viewMap: "Explore the map", listingCount: "Published listings", demoCount: "Demo listings",
+    demoNotice: "The current listing is sample data, not a property available for sale.",
+    demoBadge: "Demo · Not a real listing", noListings: "There are no published listings yet.",
+    allListings: "View all listings", mT: "Explore the map",
+    mH: "Select a listing to locate it on the map.",
+    emptyI: "No published listings yet — share your preferences by email.",
+    idxT: "Property listings", th1: "No", th2: "District", th3: "Area", th4: "Price", th5: "Status",
+    pT: "What to check", pH: "CHECK BEFORE INQUIRING",
+    checks: ["Registry Copy", "Appraisal Match", "Dues · 3 Years", "Development Plans"],
+    bT: "Property inquiry", bS: "Share your preferred area and budget by email.",
+    bBtn: "Compose an inquiry →", cLabel: "Contact",
+    o1: "Phone", o2: "Hours", o3: "Office", o4: "License", o5: "Insured",
+    foot: "© 2026 24 Estate · Map: © OpenStreetMap contributors",
   },
 } as const;
-
-const ICONS = [
-  <svg key="i0" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-    <path d="M8 3h12l4 4v22H8z" />
-    <path d="M20 3v4h4" />
-    <path d="M12 14h8M12 18h8" />
-    <circle cx="12.5" cy="24" r="1.6" />
-  </svg>,
-  <svg key="i1" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-    <path d="M5 29V4" />
-    <path d="M5 29h24" />
-    <path d="M9 22l5-6 4 3 6-8" />
-  </svg>,
-  <svg key="i2" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-    <path d="M8 4h16v25l-2.7-1.8L18.6 29l-2.6-1.8L13.4 29l-2.7-1.8L8 29z" />
-    <path d="M12 11h8M12 15.5h8M12 20h5" />
-  </svg>,
-  <svg key="i3" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-    <rect x="5" y="5" width="22" height="22" />
-    <path d="M5 14h22M14 5v22" />
-    <circle cx="20.5" cy="19.5" r="2.2" />
-  </svg>,
-];
 
 export default function MainPage({
   listings,
@@ -121,51 +59,26 @@ export default function MainPage({
   const t = T[lang];
   const [openId, setOpenId] = useState<string | null>(null);
   const mapRef = useRef<HTMLElement>(null);
+  const isDemo = (listing: CMSListing) => /^test[-_]/i.test(listing.id);
+  const publishedCount = listings.filter((listing) => !isDemo(listing)).length;
+  const demoCount = listings.length - publishedCount;
 
-  // 스크롤 리빌
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      }),
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".rv").forEach((el) => io.observe(el));
-    const rows = document.querySelectorAll("tbody tr");
-    const rio = new IntersectionObserver(
-      (es) => es.forEach((e) => {
-        if (e.isIntersecting) {
-          const i = Array.from(rows).indexOf(e.target as HTMLElement);
-          setTimeout(() => e.target.classList.add("in"), i * 90);
-          rio.unobserve(e.target);
-        }
-      }),
-      { threshold: 0.1 }
-    );
-    rows.forEach((r) => rio.observe(r));
-    const onScroll = () => {
-      const h = document.documentElement;
-      const p = document.getElementById("progress");
-      if (p) p.style.width = (scrollY / (h.scrollHeight - innerHeight)) * 100 + "%";
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    return () => { io.disconnect(); rio.disconnect(); removeEventListener("scroll", onScroll); };
-  }, []);
+  const focusMapPanel = () => {
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLButtonElement>(".m-panel.open .mp-close")?.focus({ preventScroll: true });
+    });
+  };
 
   const openFromTable = (id: string) => {
     mapRef.current?.scrollIntoView({ behavior: "smooth" });
     setTimeout(() => {
       setOpenId(id);
-      requestAnimationFrame(() => {
-        document.querySelector<HTMLButtonElement>(".m-panel.open .mp-close")?.focus({ preventScroll: true });
-      });
+      focusMapPanel();
     }, 650);
   };
 
   return (
     <>
-      <div id="progress" />
-
       <header className="site-header">
         <div className="wrap" style={{ display: "flex", alignItems: "center" }}>
           <a className="logo" href="#">24</a>
@@ -184,49 +97,64 @@ export default function MainPage({
 
       <section className="wrap hero">
         <div className="hero-intro">
-          <div className="hero-copy rv">
-            <span className="eyebrow"><span className="eyebrow-line" /> {t.eyebrow}</span>
-            <h1>{lang === "ko" ? (site.heroTitle.includes(",") ? <>{site.heroTitle.split(",")[0]},<br /><em>{site.heroTitle.split(",").slice(1).join(",").trim()}</em></> : site.heroTitle) : <>Every home,<br /><em>considered.</em></>}</h1>
+          <div className="hero-copy">
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h1>{lang === "ko" ? site.heroTitle : <>Find your place in Seoul.<br />Start with the map.</>}</h1>
           </div>
-          <div className="hero-aside rv">
+          <div className="hero-aside">
             <p>{t.intro}</p>
             <a className="text-link" href="#map">{t.viewMap} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div className="hero-stage">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/modern-house.jpg" alt="나무와 어우러진 현대적인 주택 외관" fetchPriority="high" />
-          <div className="hero-image-overlay">
-            <span className="hero-image-mark">24<span> / ESTATE</span></span>
-            <span className="hero-image-note">{t.imageNote}</span>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <span className="hero-bottom-label">A MORE CONSIDERED WAY HOME <span>—</span> SEOUL</span>
-          <div className="facts">
-            <div><b>{site.dealCount}</b><span>{t.f1}</span></div>
-            <div><b>{site.disputeCount}</b><span>{t.f2}</span></div>
-            <div><b>{site.responseMin}</b><span>{t.f3}</span></div>
-          </div>
+        <div className="hero-status" aria-live="polite">
+          <span><b>{publishedCount}</b> {t.listingCount}</span>
+          {demoCount > 0 && <span><b>{demoCount}</b> {t.demoCount}</span>}
+          {demoCount > 0 && <p>{t.demoNotice}</p>}
         </div>
       </section>
 
-      {/* INTERACTIVE MAP (Leaflet) */}
       <section className="wrap map-sec" id="map" ref={mapRef}>
-        <div className="slabel rv">
+        <div className="slabel">
           <h2>{t.mT}</h2>
           <span className="hint">{t.mH}</span>
         </div>
-        <div className="rv">
+        <div className="browse-shell">
+          <div className="browse-list">
+            <div className="browse-list-head">
+              <span>{lang === "ko" ? "등록된 매물" : "Listings"}</span>
+              <span>{String(listings.length).padStart(2, "0")}</span>
+            </div>
+            {listings.length ? listings.slice(0, 4).map((listing) => (
+              <button
+                key={listing.id}
+                type="button"
+                className={"browse-card" + (openId === listing.id ? " selected" : "")}
+                onClick={() => { setOpenId(listing.id); focusMapPanel(); }}
+              >
+                <span className="browse-card-image">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={listing.img} alt="" />
+                </span>
+                <span className="browse-card-content">
+                  <span className="browse-card-label">{isDemo(listing) ? t.demoBadge : listing.district}</span>
+                  <strong>{listing.name}</strong>
+                  <span className="browse-card-meta">{listing.area} <span aria-hidden="true">·</span> {listing.price}</span>
+                </span>
+                <span className="browse-card-arrow" aria-hidden="true">↗</span>
+              </button>
+            )) : <div className="browse-empty"><p>{t.noListings}</p><a href="/request">{t.cta} →</a></div>}
+            {listings.length > 4 && <a className="browse-all" href="#idx">{t.allListings} ↗</a>}
+            <div className="browse-note">{demoCount > 0 ? t.demoNotice : t.mH}</div>
+          </div>
           <ListingMap listings={listings} lang={lang} openId={openId} onOpen={setOpenId} />
         </div>
       </section>
 
       {/* INDEX TABLE */}
       <section className="wrap idx" id="idx">
-        <div className="idx-head rv">
+        <div className="idx-head">
           <h2>{t.idxT}</h2>
-          <span className="mono">{String(listings.length).padStart(2, "0")} PROPERTIES</span>
+          <span className="mono">{String(listings.length).padStart(2, "0")} {lang === "ko" ? "건" : "LISTINGS"}</span>
         </div>
         {listings.length > 0 ? (
         <table>
@@ -253,7 +181,7 @@ export default function MainPage({
                 <td className="price">{L.price}</td>
                 <td>
                   <span className={"st " + STATUS_LABEL[L.status].cls}>
-                    {STATUS_LABEL[L.status][lang]}
+                    {isDemo(L) ? t.demoBadge : STATUS_LABEL[L.status][lang]}
                   </span>
                 </td>
               </tr>
@@ -261,21 +189,20 @@ export default function MainPage({
           </tbody>
         </table>
         ) : (
-          <p className="mono idx-empty rv">{t.emptyI}</p>
+          <p className="mono idx-empty">{t.emptyI}</p>
         )}
       </section>
 
-      {/* 4 CHECKS */}
+      {/* DOCUMENT CHECKLIST */}
       <section className="wrap proc" id="proc">
-        <div className="slabel rv">
+        <div className="slabel">
           <h2>{t.pT}</h2>
           <span className="mono">{t.pH}</span>
         </div>
-        <div className="proc-grid rv">
+        <div className="proc-grid">
           {t.checks.map((label, i) => (
             <div key={i} className="proc-item">
-              <div className="pno">0{i + 1} / 04</div>
-              {ICONS[i]}
+              <span className="pno">0{i + 1}</span>
               <h4>{label}</h4>
             </div>
           ))}
@@ -284,9 +211,9 @@ export default function MainPage({
 
       {/* MATCHING BAND */}
       <section className="wrap band" id="match">
-        <div className="band-in rv">
+        <div className="band-in">
           <div>
-            <div className="mono">MATCHING</div>
+            <div className="mono">{lang === "ko" ? "새 매물 알림" : "LISTING ALERTS"}</div>
             <h2>{t.bT}</h2>
             <p className="sub">{t.bS}</p>
           </div>
@@ -297,14 +224,15 @@ export default function MainPage({
       {/* OFFICE */}
       <section className="wrap office" id="contact">
         <div className="o-grid">
-          <div className="o-img">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/arch-min.jpg" alt="" />
+          <div className="o-intro">
+            <span>24 / {lang === "ko" ? "부동산" : "ESTATE"}</span>
+            <h2>{lang === "ko" ? <>집을 찾는 과정에<br />도움이 필요하신가요?</> : <>Questions about<br />your next home?</>}</h2>
+            <p>{lang === "ko" ? "매물과 지역에 관한 질문을 남겨주세요." : "Get in touch about a listing or an area."}</p>
           </div>
           <div className="o-right">
-            <div className="mono rv">{t.cLabel}</div>
-            <a className="mail rv" href={`mailto:${site.email}`}>{site.email}</a>
-            <div className="o-meta rv">
+            <div className="mono">{t.cLabel}</div>
+            <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
+            <div className="o-meta">
               <div><span>{t.o1}</span><b>{site.phone}</b></div>
               <div><span>{t.o2}</span><b>{site.hours}</b></div>
               <div><span>{t.o3}</span><b>{site.address}</b></div>
@@ -318,7 +246,7 @@ export default function MainPage({
       <footer className="site-footer">
         <div className="wrap">
           <span className="mono">{t.foot}</span>
-          <span className="mono">37.5665°N, 126.9780°E</span>
+
         </div>
       </footer>
     </>
