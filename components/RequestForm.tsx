@@ -41,6 +41,7 @@ const T = {
     doneT: "메일 전송을 완료해 주세요",
     doneS: "메일 앱에서 보내기를 눌러야 문의가 전달됩니다. 자동 접수되지 않습니다.",
     doneLink: "메일 앱 다시 열기 →",
+    copyHint: "웹메일을 사용한다면 아래 내용을 복사해 보내주세요.",
     doneB: "← 메인으로",
     foot: "© 2026 24부동산",
   },
@@ -80,6 +81,7 @@ const T = {
     doneT: "Finish sending your email",
     doneS: "Your request is not submitted until you send it from your mail app.",
     doneLink: "Open mail app again →",
+    copyHint: "Using webmail? Copy the message below and send it manually.",
     doneB: "← Main",
     foot: "© 2026 24 Estate",
   },
@@ -113,6 +115,7 @@ export default function RequestForm({ email, officePhone }: { email: string; off
   });
   const [echo, setEcho] = useState<string | null>(null);
   const [draftHref, setDraftHref] = useState("");
+  const [draftBody, setDraftBody] = useState("");
 
   const budget = BUDGET[T.ko.trades[tradeIdx]];
 
@@ -146,6 +149,7 @@ export default function RequestForm({ email, officePhone }: { email: string; off
     const href = `mailto:${email}?subject=${encodeURIComponent("24부동산 매물 문의")}&body=${encodeURIComponent(body)}`;
     setEcho(sel);
     setDraftHref(href);
+    setDraftBody(body);
     window.location.href = href;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -343,6 +347,8 @@ export default function RequestForm({ email, officePhone }: { email: string; off
             <h2>{t.doneT}</h2>
             <div className="echo">{echo}</div>
             <p className="promise">{t.doneS}</p>
+            <p className="draft-hint">{t.copyHint} <a href={`mailto:${email}`}>{email}</a></p>
+            <textarea className="draft-body" aria-label={t.copyHint} readOnly value={draftBody} onFocus={(e) => e.target.select()} />
             <a className="back" href={draftHref}>{t.doneLink}</a>
             <a className="back" href="/">{t.doneB}</a>
           </section>
