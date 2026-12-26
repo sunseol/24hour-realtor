@@ -258,13 +258,21 @@ export default function RequestForm({ email, officePhone }: { email: string; off
                 <div className="selrow">
                   <div className="selwrap">
                     <span>{t.min}</span>
-                    <select value={bMin} onChange={(e) => setBMin(+e.target.value)}>
+                    <select value={bMin} onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setBMin(next);
+                      if (next > bMax) setBMax(next);
+                    }}>
                       {budget.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
                   </div>
                   <div className="selwrap">
                     <span>{t.max}</span>
-                    <select value={bMax} onChange={(e) => setBMax(+e.target.value)}>
+                    <select value={bMax} onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setBMax(next);
+                      if (next < bMin) setBMin(next);
+                    }}>
                       {budget.map((o, i) => <option key={o} value={i}>{o}</option>)}
                     </select>
                   </div>
