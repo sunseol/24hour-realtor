@@ -154,7 +154,12 @@ export default function MainPage({
 
   const openFromTable = (id: string) => {
     mapRef.current?.scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => setOpenId(id), 650);
+    setTimeout(() => {
+      setOpenId(id);
+      requestAnimationFrame(() => {
+        document.querySelector<HTMLButtonElement>(".m-panel.open .mp-close")?.focus({ preventScroll: true });
+      });
+    }, 650);
   };
 
   return (
