@@ -27,7 +27,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <div className="office-detail-layout"><ListingPhoto listing={listing} className="office-detail-photo" />
         <div className="office-detail-summary"><span className="office-kicker">{listing.district} · {listing.trade}{demo && " · 시연용 샘플"}</span><h1>{listing.name}</h1><strong className="office-detail-price">{listing.price}</strong><p>{listing.type} · 전용 {listing.area} · {listing.floor} · {listing.dir}</p><span className="office-status">{listing.status === "talk" ? "협의중" : listing.status === "done" ? "거래완료" : "거래가능"}</span><PhoneLink site={site} className="office-primary-button" /></div>
       </div>
-      <section className="office-detail-facts"><h2>매물 정보</h2><dl>{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{listing.address && <p>소재지: {listing.address}</p>}{!demo && <a href={`/listing/${encodeURIComponent(listing.id)}/pdf`}>매물 요약 PDF 보기</a>}</section>
+      <section className="office-detail-facts"><h2>매물 정보</h2><dl>{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{listing.address && <p>소재지: {listing.address}</p>}<a href={`/listing/${encodeURIComponent(listing.id)}/pdf${demo ? "?demo=1" : ""}`}>{demo ? "시연용 매물 요약 PDF 보기" : "매물 요약 PDF 보기"}</a></section>
     </main>
   </OfficeShell>;
 }
