@@ -48,7 +48,7 @@ export async function GET(
 
     const download = new URL(req.url).searchParams.get("dl");
     const fname = `24estate_${listing.id}_${listing.name}.pdf`;
-    const asciiName = `24estate_${listing.id}.pdf`;
+    const asciiName = `24estate_${listing.id.replace(/[^A-Za-z0-9._-]/g, "_")}.pdf`;
     return new Response(new Uint8Array(buffer), {
       headers: {
         "Content-Type": "application/pdf",
