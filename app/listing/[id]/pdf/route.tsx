@@ -1,6 +1,6 @@
 import { renderToBuffer, Font } from "@react-pdf/renderer";
 import path from "node:path";
-import { getListings, getSite } from "@/lib/content";
+import { getListings, getSite, visibleListings } from "@/lib/content";
 import { ListingPdf } from "@/lib/listing-pdf";
 
 export const runtime = "nodejs";
@@ -33,7 +33,8 @@ export async function GET(
   try {
     const { id } = await ctx.params;
     const [listings, site] = await Promise.all([getListings(), getSite()]);
-    const listing = listings.find(
+    const demo = new URL(req.url).searchParams.get("demo") === "1";
+    const listing = visibleListings(listings, site, demo).find(
       (l) => l.id.toLowerCase() === decodeURIComponent(id).toLowerCase()
     );
     if (!listing) {
@@ -56,8 +57,8 @@ export async function GET(
       },
     });
   } catch (e) {
-    // 배포 환경 디버그: 원인 파악 후 일반 메시지로 교체 예정
-    return new Response(`PDF_ERROR: ${String(e).slice(0, 600)}`, {
+    console.error("PDF generation failed", e);
+    return new Response("PDF 생성에 실패했습니다.", {
       status: 500,
       headers: { "Content-Type": "text/plain; charset=utf-8" },
     });

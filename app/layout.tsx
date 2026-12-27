@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 import "./globals.css";
+import "./office.css";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -8,9 +9,9 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "24부동산 — 서울 매물 지도",
+  title: "24부동산 | 동네 중개사무소",
   description:
-    "서울 매물을 지도에서 살펴보고 조건을 등록하세요. 등록된 테스트 매물은 데모 데이터로 표시됩니다.",
+    "사무소와 매물 정보를 확인하고 전화 또는 방문으로 상담하세요.",
 };
 
 export default function RootLayout({
@@ -25,7 +26,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500&display=swap"
           rel="stylesheet"
         />
         {children}

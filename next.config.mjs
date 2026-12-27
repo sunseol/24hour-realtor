@@ -7,6 +7,10 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/": ["./content/**/*"],
     "/request": ["./content/**/*"],
+    "/listings": ["./content/**/*"],
+    "/listings/[id]": ["./content/**/*"],
+    "/about": ["./content/**/*"],
+    "/directions": ["./content/**/*"],
     "/listing/[id]/pdf": [
       "./content/**/*",
       "./public/images/**/*",

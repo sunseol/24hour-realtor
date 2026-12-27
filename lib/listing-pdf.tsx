@@ -1,5 +1,5 @@
 import { Document, Page, View, Text, Image, StyleSheet } from "@react-pdf/renderer";
-import type { CMSListing, SiteContent } from "./content";
+import { isVerifiedOffice, type CMSListing, type SiteContent } from "./content";
 
 const STATUS: Record<string, { label: string; color: string }> = {
   live: { label: "거래가능", color: "#2e6e4e" },
@@ -59,7 +59,7 @@ export function ListingPdf({
           </Text>
         </View>
 
-        <Image style={S.img} src={path(listing.img)} />
+        {listing.img && !isDemo ? <Image style={S.img} src={path(listing.img)} /> : <Text style={S.verify}>실제 매물 사진 없음 · 시연용 정보</Text>}
 
         <Text style={S.name}>{listing.name}</Text>
         <Text style={S.meta}>
@@ -95,7 +95,7 @@ export function ListingPdf({
 
         <View style={S.footer} fixed>
           <Text style={S.footTxt}>
-            {site.email} · {site.phone} · {site.address}
+            {isVerifiedOffice(site) ? `${site.email} · ${site.phone} · ${site.address}` : "사무소 정보 확인 전 · 시연용"}
           </Text>
           <Text style={S.footTxt}>발행일 {dateStr}</Text>
         </View>

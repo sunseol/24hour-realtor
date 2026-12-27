@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RequestForm from "@/components/RequestForm";
-import { getSite } from "@/lib/content";
+import { notFound } from "next/navigation";
+import { getSite, isVerifiedOffice } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "매물 알림 등록 — 24부동산",
@@ -10,5 +11,6 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const site = await getSite();
+  if (!isVerifiedOffice(site)) notFound();
   return <RequestForm email={site.email} officePhone={site.phone} />;
 }

@@ -9,6 +9,13 @@ dir: 남향
 moveIn: 즉시
 type: 오피스텔
 status: live
-lat: 37.5685
-lng: 127.0125
-image: /images/int-apartment.jpg
+address: ''
+totalFloors: ''
+rooms: ''
+bathrooms: ''
+approvedAt: ''
+parkingSpaces: ''
+maintenanceFee: ''
+directionBasis: ''
+photoVerified: false
+factsVerified: false

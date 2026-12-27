@@ -1,9 +1,10 @@
 import MainPage from "@/components/MainPage";
-import { getListings, getSite } from "@/lib/content";
+import { getListings, getSite, visibleListings } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const [listings, site] = await Promise.all([getListings(), getSite()]);
-  return <MainPage listings={listings} site={site} />;
+  const demo = (await searchParams).demo === "1";
+  return <MainPage listings={visibleListings(listings, site, demo)} site={site} demo={demo} />;
 }

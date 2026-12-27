@@ -1,10 +1,13 @@
-heroTitle: 서울의 집을 찾는 일, 지도에서 시작하세요.
-dealCount: 1,842
-disputeCount: '0'
-responseMin: 9분
-email: desk@24estate.kr
-phone: 02-511-0024
-hours: 24시간 · 연중무휴
-address: 도산대로 462, 4층
-license: 중개사무소 제2026-0001호
-insurance: 부동산중개공제 가입
+officeName: ''
+agentName: ''
+verified: false
+email: ''
+phone: ''
+hours: ''
+address: ''
+license: ''
+insurance: ''
+transit: ''
+parking: ''
+officeLat: 0
+officeLng: 0
