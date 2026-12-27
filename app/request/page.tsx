@@ -11,6 +11,6 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const site = await getSite();
-  if (!isVerifiedOffice(site)) notFound();
+  if (!isVerifiedOffice(site) || !site.email.trim()) notFound();
   return <RequestForm email={site.email} officePhone={site.phone} />;
 }
