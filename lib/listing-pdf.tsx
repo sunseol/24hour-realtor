@@ -1,5 +1,5 @@
 import { Document, Page, View, Text, Image, StyleSheet } from "@react-pdf/renderer";
-import { isVerifiedOffice, type CMSListing, type SiteContent } from "./content";
+import { isVerifiedOffice, listingPhotoPath, type CMSListing, type SiteContent } from "./content";
 
 const STATUS: Record<string, { label: string; color: string }> = {
   live: { label: "거래가능", color: "#2e6e4e" },
@@ -59,7 +59,7 @@ export function ListingPdf({
           </Text>
         </View>
 
-        {listing.img && !isDemo ? <Image style={S.img} src={path(listing.img)} /> : <Text style={S.verify}>실제 매물 사진 없음 · 시연용 정보</Text>}
+        {listing.img && !isDemo ? <Image style={S.img} src={path(listing)} /> : <Text style={S.verify}>실제 매물 사진 없음 · 시연용 정보</Text>}
 
         <Text style={S.name}>{listing.name}</Text>
         <Text style={S.meta}>
@@ -104,11 +104,8 @@ export function ListingPdf({
   );
 }
 
-function path(publicPath: string) {
-  const prefix = "/media/listings/";
-  const name = publicPath.slice(prefix.length);
-  if (!publicPath.startsWith(prefix) || !/^[\p{L}\p{N}._-]+\.(jpg|jpeg|png|webp)$/iu.test(name) || name.includes("..")) {
-    throw new Error("Invalid listing image path");
-  }
-  return `./content/listing-photos/${name}`;
+function path(listing: CMSListing) {
+  const relative = listingPhotoPath(listing);
+  if (!relative) throw new Error("Invalid listing image path");
+  return `./content/listing-photos/${relative}`;
 }

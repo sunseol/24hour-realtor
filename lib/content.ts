@@ -47,6 +47,19 @@ export interface SiteContent {
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
+export function listingPhotoPath(listing: Pick<CMSListing, "slug" | "img">) {
+  const prefix = "/media/listings/";
+  if (!listing.img.startsWith(prefix)) return null;
+  const relative = listing.img.slice(prefix.length);
+  const parts = relative.split("/");
+  const validPart = (part: string) => /^[\p{L}\p{N}._-]+$/u.test(part) && !part.includes("..");
+  if (parts.length === 2 && parts[0] !== listing.slug) return null;
+  if ((parts.length !== 1 && parts.length !== 2) ||
+      !parts.every(validPart) ||
+      !/\.(jpg|jpeg|png|webp)$/iu.test(parts.at(-1) ?? "")) return null;
+  return relative;
+}
+
 export const isSample = (listing: CMSListing) => /^test[-_]/i.test(listing.id);
 
 export function isVerifiedOffice(site: SiteContent) {
@@ -61,8 +74,7 @@ export function isPublishable(listing: CMSListing, site: SiteContent) {
   return isVerifiedOffice(site) && !isSample(listing) &&
     (listing.status === "live" || listing.status === "talk") &&
     listing.photoVerified && listing.factsVerified && Boolean(
-      /^\/media\/listings\/[\p{L}\p{N}._-]+\.(jpg|jpeg|png|webp)$/iu.test(listing.img) &&
-      !listing.img.includes("..") && listing.name && listing.district && listing.trade && listing.price &&
+      listingPhotoPath(listing) && listing.name && listing.district && listing.trade && listing.price &&
       listing.area && listing.floor && listing.dir && listing.moveIn && listing.type &&
       listing.address && listing.totalFloors && listing.rooms && listing.bathrooms &&
       listing.approvedAt && listing.parkingSpaces && listing.directionBasis &&
