@@ -48,7 +48,7 @@ export async function GET(
     if (!isSample(listing)) {
       const current = await currentListingPhoto(listing, site);
       if (!current) return new Response("Listing photo not found", { status: 404, headers: { "Cache-Control": "no-store" } });
-      photo = listing.img.toLowerCase().endsWith(".webp") ? await sharp(current).png().toBuffer() : current;
+      photo = listing.img.toLowerCase().endsWith(".webp") ? await sharp(current).resize({ width: 1400, withoutEnlargement: true }).jpeg({ quality: 75 }).toBuffer() : current;
     }
     const doc = (
       <ListingPdf listing={listing} site={site} dateStr={kstDate()} photo={photo} />
