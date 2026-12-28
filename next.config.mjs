@@ -7,13 +7,14 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/": ["./content/**/*"],
     "/request": ["./content/**/*"],
+    "/media/listings/[name]": ["./content/**/*"],
     "/listings": ["./content/**/*"],
     "/listings/[id]": ["./content/**/*"],
     "/about": ["./content/**/*"],
     "/directions": ["./content/**/*"],
     "/listing/[id]/pdf": [
       "./content/**/*",
-      "./public/images/**/*",
+      "./content/listing-photos/**/*",
       "./public/fonts/**/*",
       "./node_modules/pdfkit/**/*",
     ],

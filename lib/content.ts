@@ -2,6 +2,7 @@ import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "@/keystatic.config";
 
 export interface CMSListing {
+  slug: string;
   id: string;
   name: string;
   district: string;
@@ -51,7 +52,8 @@ export const isSample = (listing: CMSListing) => /^test[-_]/i.test(listing.id);
 export function isVerifiedOffice(site: SiteContent) {
   return site.verified && Boolean(
     site.officeName && site.agentName && site.phone && site.address && site.license &&
-    site.insurance && site.officePhoto && site.agentPhoto
+    site.insurance && site.officePhoto.startsWith("/office-images/") &&
+    site.agentPhoto.startsWith("/office-images/")
   );
 }
 
@@ -59,7 +61,8 @@ export function isPublishable(listing: CMSListing, site: SiteContent) {
   return isVerifiedOffice(site) && !isSample(listing) &&
     (listing.status === "live" || listing.status === "talk") &&
     listing.photoVerified && listing.factsVerified && Boolean(
-      listing.img && listing.name && listing.district && listing.trade && listing.price &&
+      /^\/media\/listings\/[\p{L}\p{N}._-]+\.(jpg|jpeg|png|webp)$/iu.test(listing.img) &&
+      !listing.img.includes("..") && listing.name && listing.district && listing.trade && listing.price &&
       listing.area && listing.floor && listing.dir && listing.moveIn && listing.type &&
       listing.address && listing.totalFloors && listing.rooms && listing.bathrooms &&
       listing.approvedAt && listing.parkingSpaces && listing.directionBasis &&
@@ -76,6 +79,7 @@ export function visibleListings(listings: CMSListing[], site: SiteContent, demo:
 export async function getListings(): Promise<CMSListing[]> {
   const entries = await reader.collections.listings.all();
   return entries.map(({ slug, entry }) => ({
+    slug,
     id: String(entry.id || slug),
     name: entry.name ?? "",
     district: entry.district ?? "",

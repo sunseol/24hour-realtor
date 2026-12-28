@@ -2,6 +2,8 @@ import { renderToBuffer, Font } from "@react-pdf/renderer";
 import path from "node:path";
 import { getListings, getSite, visibleListings } from "@/lib/content";
 import { ListingPdf } from "@/lib/listing-pdf";
+import { canServeListingPhoto } from "@/lib/media-access";
+import { isSample } from "@/lib/content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,8 +39,8 @@ export async function GET(
     const listing = visibleListings(listings, site, demo).find(
       (l) => l.id.toLowerCase() === decodeURIComponent(id).toLowerCase()
     );
-    if (!listing) {
-      return new Response("Listing not found", { status: 404 });
+    if (!listing || (!isSample(listing) && !(await canServeListingPhoto(listing, site)))) {
+      return new Response("Listing not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
     const doc = (

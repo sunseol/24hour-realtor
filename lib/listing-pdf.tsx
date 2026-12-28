@@ -105,6 +105,10 @@ export function ListingPdf({
 }
 
 function path(publicPath: string) {
-  // '/images/xxx.jpg' → public 디렉터리의 실제 파일 경로
-  return `./public${publicPath}`;
+  const prefix = "/media/listings/";
+  const name = publicPath.slice(prefix.length);
+  if (!publicPath.startsWith(prefix) || !/^[\p{L}\p{N}._-]+\.(jpg|jpeg|png|webp)$/iu.test(name) || name.includes("..")) {
+    throw new Error("Invalid listing image path");
+  }
+  return `./content/listing-photos/${name}`;
 }
