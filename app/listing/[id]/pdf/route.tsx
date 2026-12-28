@@ -1,5 +1,6 @@
 import { renderToBuffer, Font } from "@react-pdf/renderer";
 import path from "node:path";
+import sharp from "sharp";
 import { getListings, getSite, visibleListings } from "@/lib/content";
 import { ListingPdf } from "@/lib/listing-pdf";
 import { canServeListingPhoto, currentListingPhoto } from "@/lib/media-access";
@@ -47,7 +48,7 @@ export async function GET(
     if (!isSample(listing)) {
       const current = await currentListingPhoto(listing);
       if (!current) return new Response("Listing photo not found", { status: 404, headers: { "Cache-Control": "no-store" } });
-      photo = current;
+      photo = listing.img.toLowerCase().endsWith(".webp") ? await sharp(current).png().toBuffer() : current;
     }
     const doc = (
       <ListingPdf listing={listing} site={site} dateStr={kstDate()} photo={photo} />
