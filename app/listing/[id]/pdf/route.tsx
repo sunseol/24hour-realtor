@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { getListings, getSite, visibleListings } from "@/lib/content";
 import { ListingPdf } from "@/lib/listing-pdf";
-import { canServeListingPhoto, currentListingPhoto } from "@/lib/media-access";
+import { currentListingPhoto } from "@/lib/media-access";
 import { isSample } from "@/lib/content";
 
 export const runtime = "nodejs";
@@ -40,13 +40,13 @@ export async function GET(
     const listing = visibleListings(listings, site, demo).find(
       (l) => l.id.toLowerCase() === decodeURIComponent(id).toLowerCase()
     );
-    if (!listing || (!isSample(listing) && !(await canServeListingPhoto(listing, site)))) {
+    if (!listing) {
       return new Response("Listing not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
     let photo: Buffer | undefined;
     if (!isSample(listing)) {
-      const current = await currentListingPhoto(listing);
+      const current = await currentListingPhoto(listing, site);
       if (!current) return new Response("Listing photo not found", { status: 404, headers: { "Cache-Control": "no-store" } });
       photo = listing.img.toLowerCase().endsWith(".webp") ? await sharp(current).png().toBuffer() : current;
     }

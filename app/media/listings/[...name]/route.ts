@@ -1,5 +1,5 @@
 import { getListings, getSite, listingPhotoPath } from "@/lib/content";
-import { canServeListingPhoto, currentListingPhoto } from "@/lib/media-access";
+import { currentListingPhoto } from "@/lib/media-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,11 +12,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ name: s
   const relative = name.join("/");
   const [listings, site] = await Promise.all([getListings(), getSite()]);
   const matching = listings.filter((listing) => listing.img === `/media/listings/${relative}`);
-  if (matching.length !== 1 || listingPhotoPath(matching[0]) !== relative ||
-      !(await canServeListingPhoto(matching[0], site))) {
+  if (matching.length !== 1 || listingPhotoPath(matching[0]) !== relative) {
     return new Response(null, { status: 404, headers: noStore });
   }
-  const data = await currentListingPhoto(matching[0]);
+  const data = await currentListingPhoto(matching[0], site);
   if (!data) return new Response(null, { status: 404, headers: noStore });
   const extension = relative.split(".").pop()?.toLowerCase();
   const contentType = extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "image/jpeg";
