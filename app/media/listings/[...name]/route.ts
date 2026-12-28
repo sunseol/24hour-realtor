@@ -1,7 +1,5 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { getListings, getSite, listingPhotoPath } from "@/lib/content";
-import { canServeListingPhoto } from "@/lib/media-access";
+import { canServeListingPhoto, currentListingPhoto } from "@/lib/media-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,17 +16,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ name: s
       !(await canServeListingPhoto(matching[0], site))) {
     return new Response(null, { status: 404, headers: noStore });
   }
-  try {
-    const data = await readFile(path.join(process.cwd(), "content", "listing-photos", relative));
-    const extension = relative.split(".").pop()?.toLowerCase();
-    const contentType = extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "image/jpeg";
-    return new Response(new Uint8Array(data), { headers: {
-      ...noStore,
-      "Content-Type": contentType,
-      "Content-Disposition": "inline",
-      "X-Content-Type-Options": "nosniff",
-    } });
-  } catch {
-    return new Response(null, { status: 404, headers: noStore });
-  }
+  const data = await currentListingPhoto(matching[0]);
+  if (!data) return new Response(null, { status: 404, headers: noStore });
+  const extension = relative.split(".").pop()?.toLowerCase();
+  const contentType = extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "image/jpeg";
+  return new Response(new Uint8Array(data), { headers: {
+    ...noStore,
+    "Content-Type": contentType,
+    "Content-Disposition": "inline",
+    "X-Content-Type-Options": "nosniff",
+  } });
 }

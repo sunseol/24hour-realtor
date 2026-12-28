@@ -2,7 +2,7 @@ import { renderToBuffer, Font } from "@react-pdf/renderer";
 import path from "node:path";
 import { getListings, getSite, visibleListings } from "@/lib/content";
 import { ListingPdf } from "@/lib/listing-pdf";
-import { canServeListingPhoto } from "@/lib/media-access";
+import { canServeListingPhoto, currentListingPhoto } from "@/lib/media-access";
 import { isSample } from "@/lib/content";
 
 export const runtime = "nodejs";
@@ -43,8 +43,14 @@ export async function GET(
       return new Response("Listing not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
+    let photo: Buffer | undefined;
+    if (!isSample(listing)) {
+      const current = await currentListingPhoto(listing);
+      if (!current) return new Response("Listing photo not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+      photo = current;
+    }
     const doc = (
-      <ListingPdf listing={listing} site={site} dateStr={kstDate()} />
+      <ListingPdf listing={listing} site={site} dateStr={kstDate()} photo={photo} />
     );
     const buffer = await renderToBuffer(doc);
 

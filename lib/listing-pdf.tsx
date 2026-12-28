@@ -1,5 +1,5 @@
 import { Document, Page, View, Text, Image, StyleSheet } from "@react-pdf/renderer";
-import { isVerifiedOffice, listingPhotoPath, type CMSListing, type SiteContent } from "./content";
+import { isVerifiedOffice, type CMSListing, type SiteContent } from "./content";
 
 const STATUS: Record<string, { label: string; color: string }> = {
   live: { label: "거래가능", color: "#2e6e4e" },
@@ -36,10 +36,12 @@ export function ListingPdf({
   listing,
   site,
   dateStr,
+  photo,
 }: {
   listing: CMSListing;
   site: SiteContent;
   dateStr: string;
+  photo?: Buffer;
 }) {
   const st = STATUS[listing.status] ?? STATUS.live;
   const isDemo = /^test[-_]/i.test(listing.id);
@@ -59,7 +61,7 @@ export function ListingPdf({
           </Text>
         </View>
 
-        {listing.img && !isDemo ? <Image style={S.img} src={path(listing)} /> : <Text style={S.verify}>실제 매물 사진 없음 · 시연용 정보</Text>}
+        {photo && !isDemo ? <Image style={S.img} src={photo} cache={false} /> : <Text style={S.verify}>실제 매물 사진 없음 · 시연용 정보</Text>}
 
         <Text style={S.name}>{listing.name}</Text>
         <Text style={S.meta}>
@@ -102,10 +104,4 @@ export function ListingPdf({
       </Page>
     </Document>
   );
-}
-
-function path(listing: CMSListing) {
-  const relative = listingPhotoPath(listing);
-  if (!relative) throw new Error("Invalid listing image path");
-  return `./content/listing-photos/${relative}`;
 }
