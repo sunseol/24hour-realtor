@@ -44,7 +44,6 @@ export function ListingPdf({
   photo?: Buffer;
 }) {
   const st = STATUS[listing.status] ?? STATUS.live;
-  const isDemo = /^test[-_]/i.test(listing.id);
   return (
     <Document
       title={`24부동산 매물 요약 — ${listing.name}`}
@@ -57,11 +56,11 @@ export function ListingPdf({
             <Text style={S.brandTxt}>부동산 인덱스 — 매물 요약</Text>
           </View>
           <Text style={[S.pill, { color: st.color, borderColor: st.color }]}>
-            {isDemo ? "데모 · 실제 매물 아님" : st.label}
+            {st.label}
           </Text>
         </View>
 
-        {photo && !isDemo ? <Image style={S.img} src={photo} cache={false} /> : <Text style={S.verify}>실제 매물 사진 없음 · 시연용 정보</Text>}
+        {photo && <Image style={S.img} src={photo} cache={false} />}
 
         <Text style={S.name}>{listing.name}</Text>
         <Text style={S.meta}>
@@ -93,11 +92,9 @@ export function ListingPdf({
           </View>
         </View>
 
-        {isDemo && <Text style={S.verify}>테스트 데이터 · 실제 거래 가능한 매물이 아닙니다.</Text>}
-
         <View style={S.footer} fixed>
           <Text style={S.footTxt}>
-            {isVerifiedOffice(site) ? `${site.email} · ${site.phone} · ${site.address}` : "사무소 정보 확인 전 · 시연용"}
+            {isVerifiedOffice(site) ? `${site.email} · ${site.phone} · ${site.address}` : ""}
           </Text>
           <Text style={S.footTxt}>발행일 {dateStr}</Text>
         </View>

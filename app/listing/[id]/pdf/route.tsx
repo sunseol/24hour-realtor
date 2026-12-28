@@ -4,7 +4,6 @@ import sharp from "sharp";
 import { getListings, getSite, visibleListings } from "@/lib/content";
 import { ListingPdf } from "@/lib/listing-pdf";
 import { currentListingPhoto } from "@/lib/media-access";
-import { isSample } from "@/lib/content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,20 +35,16 @@ export async function GET(
   try {
     const { id } = await ctx.params;
     const [listings, site] = await Promise.all([getListings(), getSite()]);
-    const demo = new URL(req.url).searchParams.get("demo") === "1";
-    const listing = visibleListings(listings, site, demo).find(
+    const listing = visibleListings(listings, site).find(
       (l) => l.id.toLowerCase() === decodeURIComponent(id).toLowerCase()
     );
     if (!listing) {
       return new Response("Listing not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
-    let photo: Buffer | undefined;
-    if (!isSample(listing)) {
-      const current = await currentListingPhoto(listing, site);
-      if (!current) return new Response("Listing photo not found", { status: 404, headers: { "Cache-Control": "no-store" } });
-      photo = listing.img.toLowerCase().endsWith(".webp") ? await sharp(current).resize({ width: 1400, withoutEnlargement: true }).jpeg({ quality: 75 }).toBuffer() : current;
-    }
+    const current = await currentListingPhoto(listing, site);
+    if (!current) return new Response("Listing photo not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+    const photo = listing.img.toLowerCase().endsWith(".webp") ? await sharp(current).resize({ width: 1400, withoutEnlargement: true }).jpeg({ quality: 75 }).toBuffer() : current;
     const doc = (
       <ListingPdf listing={listing} site={site} dateStr={kstDate()} photo={photo} />
     );

@@ -72,16 +72,6 @@ button {
   font-weight: 600;
   font-size: 14px;
 }
-.demo-tag {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  background: var(--hair);
-  color: var(--mid);
-  padding: 4px 9px;
-  border-radius: 2px;
-  margin-left: 12px;
-}
 .head-right {
   margin-left: auto;
   display: flex;

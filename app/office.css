@@ -28,8 +28,7 @@
 .office-nav a:hover, .office-footer a:hover, .office-section-heading a:hover { color: var(--office-accent); }
 .office-header-call { display: flex; align-items: center; gap: 8px; min-height: 48px; color: var(--office-accent) !important; font-size: 16px; font-weight: 700; white-space: nowrap; }
 .office-header-call .office-phone-number { margin-left: 4px; }
-.office-demo, .office-unverified { background: #edf0f2; color: #394451; font-size: 16px; padding: 9px 0; border-bottom: 1px solid var(--office-line); }
-.office-demo { background: #17212d; color: white; }
+.office-unverified { background: #edf0f2; color: #394451; font-size: 16px; padding: 9px 0; border-bottom: 1px solid var(--office-line); }
 .office-kicker { display: block; color: var(--office-muted); font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
 .office-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); gap: 54px; align-items: center; padding-top: 56px; padding-bottom: 74px; }
 .office-hero-text { padding: 22px 0; }
@@ -131,7 +130,7 @@
   .office-header-call { font-size: 16px; }
   .office-nav { justify-content: space-between; gap: 14px; }
   .office-nav a { font-size: 16px; white-space: nowrap; }
-  .office-demo, .office-unverified { font-size: 16px; line-height: 1.5; }
+  .office-unverified { font-size: 16px; line-height: 1.5; }
   .office-hero { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 0; padding-top: 18px; padding-bottom: 56px; }
   .office-hero-photo { height: 284px; }
   .office-hero-text { padding: 25px 0 0; }

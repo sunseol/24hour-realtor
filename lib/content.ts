@@ -60,8 +60,6 @@ export function listingPhotoPath(listing: Pick<CMSListing, "slug" | "img">) {
   return relative;
 }
 
-export const isSample = (listing: CMSListing) => /^test[-_]/i.test(listing.id);
-
 export function isVerifiedOffice(site: SiteContent) {
   return site.verified && Boolean(
     site.officeName && site.agentName && site.phone && site.address && site.license &&
@@ -71,7 +69,7 @@ export function isVerifiedOffice(site: SiteContent) {
 }
 
 export function isPublishable(listing: CMSListing, site: SiteContent) {
-  return isVerifiedOffice(site) && !isSample(listing) &&
+  return isVerifiedOffice(site) && !/^test[-_]/i.test(listing.id) &&
     (listing.status === "live" || listing.status === "talk") &&
     listing.photoVerified && listing.factsVerified && Boolean(
       listingPhotoPath(listing) && listing.name && listing.district && listing.trade && listing.price &&
@@ -82,10 +80,8 @@ export function isPublishable(listing: CMSListing, site: SiteContent) {
     );
 }
 
-export function visibleListings(listings: CMSListing[], site: SiteContent, demo: boolean) {
-  return listings.filter((listing) => demo
-    ? isSample(listing) && listing.status !== "hidden"
-    : isPublishable(listing, site));
+export function visibleListings(listings: CMSListing[], site: SiteContent) {
+  return listings.filter((listing) => isPublishable(listing, site));
 }
 
 export async function getListings(): Promise<CMSListing[]> {
