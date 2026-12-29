@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { ListingCard } from "@/components/ListingCard";
 import { OfficeShell } from "@/components/OfficeShell";
-import { getListings, getSite, visibleListings } from "@/lib/content";
+import { getListings, getSite, isVerifiedOffice, visibleListings } from "@/lib/content";
 
-export const metadata: Metadata = { title: "매물 | 24부동산" };
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return { title: isVerifiedOffice(site) ? `${site.officeName} | 매물` : "사무소 정보 확인 중" };
+}
 export const dynamic = "force-dynamic";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ trade?: string }> }) {

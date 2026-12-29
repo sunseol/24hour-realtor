@@ -4,7 +4,10 @@ import { Location01Icon } from "@hugeicons/core-free-icons";
 import { OfficeShell, PhoneLink } from "@/components/OfficeShell";
 import { getSite, isVerifiedOffice } from "@/lib/content";
 
-export const metadata: Metadata = { title: "오시는 길 | 24부동산" };
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return { title: isVerifiedOffice(site) ? `${site.officeName} | 오시는 길` : "사무소 정보 확인 중" };
+}
 export const dynamic = "force-dynamic";
 
 export default async function Page() {

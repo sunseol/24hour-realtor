@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { OfficeShell, PhoneLink } from "@/components/OfficeShell";
 import { getSite, isVerifiedOffice } from "@/lib/content";
 
-export const metadata: Metadata = { title: "사무소 소개 | 24부동산" };
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return { title: isVerifiedOffice(site) ? `${site.officeName} | 사무소 소개` : "사무소 정보 확인 중" };
+}
 export const dynamic = "force-dynamic";
 
 export default async function Page() {

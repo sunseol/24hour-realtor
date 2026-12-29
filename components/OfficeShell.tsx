@@ -15,9 +15,9 @@ export function OfficeShell({ site, children }: { site: SiteContent; children: R
   const verified = isVerifiedOffice(site);
   if (!verified) return <div className="office-site office-pending">
     <main id="main-content" className="office-container office-pending-content">
-      <span className="office-wordmark">24부동산</span>
+      <span className="office-wordmark">사무소 안내</span>
       <h1>사무소 정보 확인 중</h1>
-      <p>등록정보와 연락처를 확인하고 있습니다. 확인 전에는 매물·전화·위치 안내를 제공하지 않습니다.</p>
+      <p>등록정보와 연락처를 확인 중입니다. 확인 전에는 매물과 방문 안내를 제공하지 않습니다.</p>
     </main>
   </div>;
   return <div className="office-site">
