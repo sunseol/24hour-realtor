@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     ["주차대수", listing.parkingSpaces], ["관리비", listing.maintenanceFee],
   ].filter(([, value]) => Boolean(value));
   return <OfficeShell site={site}>
-    <main className="office-container office-page office-detail">
+    <main id="main-content" className="office-container office-page office-detail">
       <a className="office-back" href="/listings"><HugeiconsIcon icon={ArrowLeft01Icon} size={18} aria-hidden="true" /> 매물 목록</a>
       <div className="office-detail-layout"><ListingPhoto listing={listing} className="office-detail-photo" />
         <div className="office-detail-summary"><span className="office-kicker">{listing.district} · {listing.trade}</span><h1>{listing.name}</h1><strong className="office-detail-price">{listing.price}</strong><p>{listing.type} · 전용 {listing.area} · {listing.floor} · {listing.dir}</p><span className="office-status">{listing.status === "talk" ? "협의중" : listing.status === "done" ? "거래완료" : "거래가능"}</span><PhoneLink site={site} className="office-primary-button" /></div>

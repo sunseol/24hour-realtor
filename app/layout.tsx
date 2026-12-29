@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSite, isVerifiedOffice } from "@/lib/content";
 import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import "./office.css";
@@ -8,11 +9,14 @@ const interTight = Inter_Tight({
   variable: "--font-inter",
 });
 
-export const metadata: Metadata = {
-  title: "24부동산 | 동네 중개사무소",
-  description:
-    "사무소와 매물 정보를 확인하고 전화 또는 방문으로 상담하세요.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: isVerifiedOffice(site) ? `${site.officeName} | 동네 중개사무소` : "사무소 정보 확인 중",
+    description: "사무소와 매물 정보를 확인하고 전화 또는 방문으로 상담하세요.",
+    robots: isVerifiedOffice(site) ? undefined : { index: false, follow: false },
+  };
+}
 
 export default function RootLayout({
   children,

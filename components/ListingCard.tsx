@@ -8,12 +8,12 @@ export function ListingPhoto({ listing, className = "" }: { listing: CMSListing;
   </div>;
 }
 
-export function ListingCard({ listing }: { listing: CMSListing }) {
+export function ListingCard({ listing, headingLevel = 2 }: { listing: CMSListing; headingLevel?: 2 | 3 }) {
   return <a className="office-listing-card" href={`/listings/${encodeURIComponent(listing.id)}`}>
     <ListingPhoto listing={listing} />
     <div className="office-card-copy">
       <div className="office-card-overline">{listing.district} · {listing.trade}</div>
-      <h3>{listing.price}</h3>
+      {headingLevel === 2 ? <h2>{listing.price}</h2> : <h3>{listing.price}</h3>}
       <strong>{listing.name}</strong>
       <p>{listing.type} · 전용 {listing.area} · {listing.floor} · {listing.dir}</p>
       <span className="office-card-more">자세히 보기 <HugeiconsIcon icon={ArrowRight01Icon} size={17} aria-hidden="true" /></span>

@@ -13,7 +13,15 @@ export function PhoneLink({ site, className = "" }: { site: SiteContent; classNa
 
 export function OfficeShell({ site, children }: { site: SiteContent; children: ReactNode }) {
   const verified = isVerifiedOffice(site);
+  if (!verified) return <div className="office-site office-pending">
+    <main id="main-content" className="office-container office-pending-content">
+      <span className="office-wordmark">24부동산</span>
+      <h1>사무소 정보 확인 중</h1>
+      <p>등록정보와 연락처를 확인하고 있습니다. 확인 전에는 매물·전화·위치 안내를 제공하지 않습니다.</p>
+    </main>
+  </div>;
   return <div className="office-site">
+    <a className="office-skip-link" href="#main-content">본문으로 건너뛰기</a>
     <header className="office-header">
       <div className="office-container office-header-inner">
         <a className="office-wordmark" href="/">{verified ? site.officeName : "24부동산"}<span>동네 중개사무소</span></a>
@@ -25,7 +33,6 @@ export function OfficeShell({ site, children }: { site: SiteContent; children: R
         <PhoneLink site={site} className="office-header-call" />
       </div>
     </header>
-    {!verified && <div className="office-unverified" role="status"><div className="office-container">사무소 등록정보와 연락처 확인 전입니다. 실제 영업 안내로 사용하지 마세요.</div></div>}
     {children}
     <footer className="office-footer">
       <div className="office-container office-footer-inner">

@@ -7,7 +7,7 @@ import { isVerifiedOffice, type CMSListing, type SiteContent } from "@/lib/conte
 export default function MainPage({ listings, site }: { listings: CMSListing[]; site: SiteContent }) {
   const verified = isVerifiedOffice(site);
   return <OfficeShell site={site}>
-    <main>
+    <main id="main-content">
       <section className="office-container office-hero">
         <div className="office-hero-text">
           <span className="office-kicker">우리 동네 중개사무소</span>
@@ -23,7 +23,7 @@ export default function MainPage({ listings, site }: { listings: CMSListing[]; s
       </section>
       <section className="office-container office-section office-home-listings">
         <div className="office-section-heading"><div><span className="office-kicker">매물</span><h2>현재 소개하는 매물</h2></div><a href={"/listings"}>매물 전체 보기 <HugeiconsIcon icon={ArrowRight01Icon} size={18} aria-hidden="true" /></a></div>
-        {listings.length ? <div className="office-home-list"><ListingCard listing={listings[0]} />{listings.length > 1 && <div className="office-home-others">{listings.slice(1, 3).map(listing => <a key={listing.id} href={`/listings/${encodeURIComponent(listing.id)}`}><span>{listing.district} · {listing.trade}</span><strong>{listing.price}</strong><span>{listing.type} · {listing.area}</span></a>)}</div>}</div> : <p className="office-empty">지금 공개된 매물이 없습니다. 새 매물은 사무실에서 확인 후 소개합니다.</p>}
+        {listings.length ? <div className="office-home-list"><ListingCard listing={listings[0]} headingLevel={3} />{listings.length > 1 && <div className="office-home-others">{listings.slice(1, 3).map(listing => <a key={listing.id} href={`/listings/${encodeURIComponent(listing.id)}`}><span>{listing.district} · {listing.trade}</span><strong>{listing.price}</strong><span>{listing.type} · {listing.area}</span></a>)}</div>}</div> : <p className="office-empty">지금 공개된 매물이 없습니다. 새 매물은 사무실에서 확인 후 소개합니다.</p>}
       </section>
       <section className="office-container office-visit-strip"><div><span className="office-kicker">방문 안내</span><h2>사무소에 오시는 길</h2><p>{verified ? site.address : "주소와 방문 안내는 등록정보 확인 후 게시합니다."}</p></div><a href={"/directions"}>길 안내 보기 <HugeiconsIcon icon={ArrowRight01Icon} size={19} aria-hidden="true" /></a></section>
     </main>
