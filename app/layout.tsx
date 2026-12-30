@@ -11,10 +11,13 @@ const interTight = Inter_Tight({
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
+  const verified = isVerifiedOffice(site);
   return {
-    title: isVerifiedOffice(site) ? `${site.officeName} | 동네 중개사무소` : "사무소 정보 확인 중",
-    description: "사무소와 매물 정보를 확인하고 전화 또는 방문으로 상담하세요.",
-    robots: isVerifiedOffice(site) ? undefined : { index: false, follow: false },
+    title: verified ? `${site.officeName} | 동네 중개사무소` : "사무소 정보 확인 중",
+    description: verified
+      ? "사무소와 매물 정보를 확인하고 전화 또는 방문으로 상담하세요."
+      : "사무소 등록정보와 연락처를 확인 중입니다.",
+    robots: verified ? undefined : { index: false, follow: false },
   };
 }
 
