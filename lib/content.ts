@@ -52,7 +52,7 @@ export function listingPhotoPath(listing: Pick<CMSListing, "slug" | "img">) {
   if (!listing.img.startsWith(prefix)) return null;
   const relative = listing.img.slice(prefix.length);
   const parts = relative.split("/");
-  const validPart = (part: string) => /^[\p{L}\p{N}._-]+$/u.test(part) && !part.includes("..");
+  const validPart = (part: string) => /^[\p{L}\p{N}._ -]+$/u.test(part) && !part.includes("..");
   if (parts.length === 2 && parts[0] !== listing.slug) return null;
   if ((parts.length !== 1 && parts.length !== 2) ||
       !parts.every(validPart) ||
