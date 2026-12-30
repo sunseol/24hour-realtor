@@ -69,7 +69,11 @@ export function isVerifiedOffice(site: SiteContent) {
 }
 
 export function isPublishable(listing: CMSListing, site: SiteContent) {
-  return isVerifiedOffice(site) && !/^test[-_]/i.test(listing.id) &&
+  const residentialFacts = listing.type === "상가" || Boolean(
+    listing.rooms && listing.bathrooms &&
+    (listing.type === "주택" || listing.maintenanceFee)
+  );
+  return isVerifiedOffice(site) && residentialFacts && !/^test[-_]/i.test(listing.id) &&
     (listing.status === "live" || listing.status === "talk") &&
     listing.photoVerified && listing.factsVerified && Boolean(
       listingPhotoPath(listing) && listing.name && listing.district && listing.trade && listing.price &&
