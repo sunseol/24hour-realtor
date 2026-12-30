@@ -1,7 +1,7 @@
 import { load } from "js-yaml";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { isPublishable, listingPhotoPath, type CMSListing, type SiteContent } from "./content";
+import { isPublishable, isVerifiedOffice, listingPhotoPath, type CMSListing, type SiteContent } from "./content";
 
 const repo = "sunseol/24hour-realtor";
 const contentRef = () => process.env.BROKER_CONTENT_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || "main";
@@ -49,6 +49,23 @@ export async function currentListingPhoto(listing: CMSListing, site: SiteContent
   try {
     const ref = await currentCommit(token);
     if (!ref) return null;
+    const siteYaml = await githubFile("content/site.yaml", ref, token);
+    if (!siteYaml) return null;
+    const currentSite = load(siteYaml.toString("utf8"));
+    if (!currentSite || typeof currentSite !== "object" || Array.isArray(currentSite)) return null;
+    const office = currentSite as Record<string, unknown>;
+    if (!isVerifiedOffice({
+      ...site,
+      verified: office.verified === true,
+      officeName: typeof office.officeName === "string" ? office.officeName : "",
+      agentName: typeof office.agentName === "string" ? office.agentName : "",
+      phone: typeof office.phone === "string" ? office.phone : "",
+      address: typeof office.address === "string" ? office.address : "",
+      license: typeof office.license === "string" ? office.license : "",
+      insurance: typeof office.insurance === "string" ? office.insurance : "",
+      officePhoto: typeof office.officePhoto === "string" ? office.officePhoto : "",
+      agentPhoto: typeof office.agentPhoto === "string" ? office.agentPhoto : "",
+    })) return null;
     const yaml = await githubFile(`content/listings/${listing.slug}.yaml`, ref, token);
     if (!yaml) return null;
     const current = load(yaml.toString("utf8"));
