@@ -1,5 +1,6 @@
-import { getListings, getSite, listingPhotoPath } from "@/lib/content";
+import { getListings, getSite, isPublishable, listingPhotoPath } from "@/lib/content";
 import { currentListingPhoto } from "@/lib/media-access";
+import { mediaQuota } from "@/lib/media-quota";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,9 +13,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ name: s
   const relative = name.join("/");
   const [listings, site] = await Promise.all([getListings(), getSite()]);
   const matching = listings.filter((listing) => listing.img === `/media/listings/${relative}`);
-  if (matching.length !== 1 || listingPhotoPath(matching[0]) !== relative) {
+  if (matching.length !== 1 || listingPhotoPath(matching[0]) !== relative || !isPublishable(matching[0], site)) {
     return new Response(null, { status: 404, headers: noStore });
   }
+  const quota = await mediaQuota();
+  if (quota.status !== 200) return new Response(null, { status: quota.status, headers: { ...noStore, ...(quota.retryAfter ? { "Retry-After": quota.retryAfter } : {}) } });
   const data = await currentListingPhoto(matching[0], site);
   if (!data) return new Response(null, { status: 404, headers: noStore });
   const extension = relative.split(".").pop()?.toLowerCase();

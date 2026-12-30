@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { getListings, getSite, visibleListings } from "@/lib/content";
 import { ListingPdf } from "@/lib/listing-pdf";
 import { currentListingPhoto } from "@/lib/media-access";
+import { mediaQuota } from "@/lib/media-quota";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,6 +43,8 @@ export async function GET(
       return new Response("Listing not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
+    const quota = await mediaQuota();
+    if (quota.status !== 200) return new Response(null, { status: quota.status, headers: { "Cache-Control": "no-store", ...(quota.retryAfter ? { "Retry-After": quota.retryAfter } : {}) } });
     const current = await currentListingPhoto(listing, site);
     if (!current) return new Response("Listing photo not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     const photo = listing.img.toLowerCase().endsWith(".webp") ? await sharp(current).resize({ width: 1400, withoutEnlargement: true }).jpeg({ quality: 75 }).toBuffer() : current;
