@@ -74,9 +74,8 @@ export function isPublishable(listing: CMSListing, site: SiteContent) {
     listing.photoVerified && listing.factsVerified && Boolean(
       listingPhotoPath(listing) && listing.name && listing.district && listing.trade && listing.price &&
       listing.area && listing.floor && listing.dir && listing.moveIn && listing.type &&
-      listing.address && listing.totalFloors && listing.rooms && listing.bathrooms &&
-      listing.approvedAt && listing.parkingSpaces && listing.directionBasis &&
-      listing.maintenanceFee
+      listing.address && listing.totalFloors &&
+      listing.approvedAt && listing.parkingSpaces && listing.directionBasis
     );
 }
 
