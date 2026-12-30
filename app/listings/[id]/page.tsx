@@ -4,10 +4,14 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { ListingPhoto } from "@/components/ListingCard";
 import { OfficeShell, PhoneLink } from "@/components/OfficeShell";
-import { getListings, getSite, visibleListings } from "@/lib/content";
+import { getListings, getSite, isVerifiedOffice, visibleListings } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "매물 상세 | 24부동산" };
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const [all, site, { id }] = await Promise.all([getListings(), getSite(), params]);
+  const listing = visibleListings(all, site).find(item => item.id.toLowerCase() === decodeURIComponent(id).toLowerCase());
+  return { title: listing && isVerifiedOffice(site) ? `${listing.name} | ${site.officeName}` : "사무소 정보 확인 중" };
+}
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const [all, site, { id }] = await Promise.all([getListings(), getSite(), params]);

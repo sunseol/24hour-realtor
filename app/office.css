@@ -31,7 +31,7 @@
 .office-nav a:hover, .office-footer a:hover, .office-section-heading a:hover { color: var(--office-accent); }
 .office-header-call { display: flex; align-items: center; gap: 8px; min-height: 48px; color: var(--office-accent) !important; font-size: 16px; font-weight: 700; white-space: nowrap; }
 .office-header-call .office-phone-number { margin-left: 4px; }
-.office-pending { background: var(--office-paper); }
+.office-pending { background: var(--office-paper); padding-bottom: 0; }
 .office-pending-content { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; padding-bottom: 56px; }
 .office-pending-content h1 { margin: 32px 0 14px; font-size: clamp(32px, 5vw, 48px); font-weight: 600; letter-spacing: -.055em; line-height: 1.35; }
 .office-pending-content p { max-width: 640px; margin: 0; font-size: 18px; color: var(--office-muted); }
@@ -163,6 +163,7 @@
   .office-footer a { margin-top: 14px; }
   .office-fixed-call { position: fixed; z-index: 100; bottom: 0; left: 0; right: 0; min-height: 64px; display: flex; justify-content: center; align-items: center; gap: 10px; background: var(--office-accent); color: white !important; font-weight: 700; box-shadow: 0 -2px 12px rgba(23,33,45,.12); padding-bottom: env(safe-area-inset-bottom); }
   .office-fixed-call .office-phone-number { font-weight: 500; }
+  .office-fixed-call:focus-visible { outline-color: white; outline-offset: -6px; }
   .office-page { padding-top: 36px; padding-bottom: 82px; }
   .office-page-heading { padding-bottom: 20px; margin-bottom: 22px; }
   .office-page-heading h1 { font-size: 36px; }
