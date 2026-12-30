@@ -5,21 +5,33 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test:media-quota": "node --experimental-strip-types --test tests/media-quota.test.mjs"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "4.3.5",
+    "@hugeicons/react": "1.1.7",
     "@keystatic/core": "^0.6.9",
     "@keystatic/next": "^5.0.5",
     "@react-pdf/renderer": "^4.9.0",
-    "maplibre-gl": "^4.7.1",
+    "@upstash/ratelimit": "2.0.6",
+    "@upstash/redis": "1.35.6",
+    "js-yaml": "4.3.2",
     "next": "^15.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
+    "@types/js-yaml": "4.0.9",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    }
   }
 }

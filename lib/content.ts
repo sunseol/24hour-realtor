@@ -2,6 +2,7 @@ import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "@/keystatic.config";
 
 export interface CMSListing {
+  slug: string;
   id: string;
   name: string;
   district: string;
@@ -12,65 +13,126 @@ export interface CMSListing {
   dir: string;
   moveIn: string;
   type: string;
-  status: "live" | "talk" | "done";
+  status: "live" | "talk" | "done" | "hidden";
   img: string;
-  x: number;
-  y: number;
-  lat: number;
-  lng: number;
+  address: string;
+  totalFloors: string;
+  rooms: string;
+  bathrooms: string;
+  approvedAt: string;
+  parkingSpaces: string;
+  maintenanceFee: string;
+  directionBasis: string;
+  photoVerified: boolean;
+  factsVerified: boolean;
 }
 
 export interface SiteContent {
-  heroTitle: string;
-  dealCount: string;
-  disputeCount: string;
-  responseMin: string;
+  officeName: string;
+  agentName: string;
+  verified: boolean;
+  officePhoto: string;
+  agentPhoto: string;
   email: string;
   phone: string;
   hours: string;
   address: string;
   license: string;
   insurance: string;
+  transit: string;
+  parking: string;
+  officeLat: number;
+  officeLng: number;
 }
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
+export function listingPhotoPath(listing: Pick<CMSListing, "slug" | "img">) {
+  const prefix = "/media/listings/";
+  if (!listing.img.startsWith(prefix)) return null;
+  const relative = listing.img.slice(prefix.length);
+  const parts = relative.split("/");
+  const validPart = (part: string) => /^[\p{L}\p{N}._ -]+$/u.test(part) && !part.includes("..");
+  if (parts.length === 2 && parts[0] !== listing.slug) return null;
+  if ((parts.length !== 1 && parts.length !== 2) ||
+      !parts.every(validPart) ||
+      !/\.(jpg|jpeg|png|webp)$/iu.test(parts.at(-1) ?? "")) return null;
+  return relative;
+}
+
+export function isVerifiedOffice(site: SiteContent) {
+  return site.verified && Boolean(
+    site.officeName && site.agentName && site.phone && site.address && site.license &&
+    site.insurance && site.officePhoto.startsWith("/office-images/") &&
+    site.agentPhoto.startsWith("/office-images/")
+  );
+}
+
+export function isPublishable(listing: CMSListing, site: SiteContent) {
+  const residentialFacts = listing.type === "상가" || Boolean(
+    listing.rooms && listing.bathrooms &&
+    (listing.type === "주택" || listing.maintenanceFee)
+  );
+  return isVerifiedOffice(site) && residentialFacts && !/^test[-_]/i.test(listing.id) &&
+    (listing.status === "live" || listing.status === "talk") &&
+    listing.photoVerified && listing.factsVerified && Boolean(
+      listingPhotoPath(listing) && listing.name && listing.district && listing.trade && listing.price &&
+      listing.area && listing.floor && listing.dir && listing.moveIn && listing.type &&
+      listing.address && listing.totalFloors &&
+      listing.approvedAt && listing.parkingSpaces && listing.directionBasis
+    );
+}
+
+export function visibleListings(listings: CMSListing[], site: SiteContent) {
+  return listings.filter((listing) => isPublishable(listing, site));
+}
+
 export async function getListings(): Promise<CMSListing[]> {
   const entries = await reader.collections.listings.all();
-  return entries
-    .map(({ slug, entry }) => ({
-      id: String(entry.id || slug),
-      name: entry.name ?? "",
-      district: entry.district ?? "",
-      trade: entry.trade ?? "매매",
-      price: entry.price ?? "",
-      area: entry.area ?? "",
-      floor: entry.floor ?? "",
-      dir: entry.dir ?? "",
-      moveIn: entry.moveIn ?? "",
-      type: entry.type ?? "",
-      status: (entry.status as CMSListing["status"]) ?? "live",
-      img: entry.image ?? "/images/luxury-pool.jpg",
-      x: typeof entry.x === "number" ? entry.x : 50,
-      y: typeof entry.y === "number" ? entry.y : 50,
-      lat: typeof entry.lat === "number" ? entry.lat : 37.55,
-      lng: typeof entry.lng === "number" ? entry.lng : 127.0,
-    }))
-    .sort((a, b) => a.id.localeCompare(b.id));
+  return entries.map(({ slug, entry }) => ({
+    slug,
+    id: String(entry.id || slug),
+    name: entry.name ?? "",
+    district: entry.district ?? "",
+    trade: entry.trade ?? "매매",
+    price: entry.price ?? "",
+    area: entry.area ?? "",
+    floor: entry.floor ?? "",
+    dir: entry.dir ?? "",
+    moveIn: entry.moveIn ?? "",
+    type: entry.type ?? "",
+    status: (entry.status as CMSListing["status"]) ?? "hidden",
+    img: entry.image ?? "",
+    address: entry.address ?? "",
+    totalFloors: entry.totalFloors ?? "",
+    rooms: entry.rooms ?? "",
+    bathrooms: entry.bathrooms ?? "",
+    approvedAt: entry.approvedAt ?? "",
+    parkingSpaces: entry.parkingSpaces ?? "",
+    maintenanceFee: entry.maintenanceFee ?? "",
+    directionBasis: entry.directionBasis ?? "",
+    photoVerified: entry.photoVerified ?? false,
+    factsVerified: entry.factsVerified ?? false,
+  })).sort((a, b) => a.id.localeCompare(b.id));
 }
 
 export async function getSite(): Promise<SiteContent> {
   const site = await reader.singletons.site.read();
   return {
-    heroTitle: site?.heroTitle ?? "검증된 매물만 올립니다.",
-    dealCount: site?.dealCount ?? "1,842",
-    disputeCount: site?.disputeCount ?? "0",
-    responseMin: site?.responseMin ?? "9분",
-    email: site?.email ?? "desk@24estate.kr",
-    phone: site?.phone ?? "02-511-0024",
-    hours: site?.hours ?? "24시간 · 연중무휴",
-    address: site?.address ?? "도산대로 462, 4층",
-    license: site?.license ?? "중개사무소 제2026-0001호",
-    insurance: site?.insurance ?? "부동산중개공제 가입",
+    officeName: site?.officeName ?? "",
+    agentName: site?.agentName ?? "",
+    verified: site?.verified ?? false,
+    officePhoto: site?.officePhoto ?? "",
+    agentPhoto: site?.agentPhoto ?? "",
+    email: site?.email ?? "",
+    phone: site?.phone ?? "",
+    hours: site?.hours ?? "",
+    address: site?.address ?? "",
+    license: site?.license ?? "",
+    insurance: site?.insurance ?? "",
+    transit: site?.transit ?? "",
+    parking: site?.parking ?? "",
+    officeLat: site?.officeLat ?? 0,
+    officeLng: site?.officeLng ?? 0,
   };
 }

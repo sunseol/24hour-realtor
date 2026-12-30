@@ -1,5 +1,5 @@
 import { Document, Page, View, Text, Image, StyleSheet } from "@react-pdf/renderer";
-import type { CMSListing, SiteContent } from "./content";
+import { isVerifiedOffice, type CMSListing, type SiteContent } from "./content";
 
 const STATUS: Record<string, { label: string; color: string }> = {
   live: { label: "거래가능", color: "#2e6e4e" },
@@ -36,10 +36,12 @@ export function ListingPdf({
   listing,
   site,
   dateStr,
+  photo,
 }: {
   listing: CMSListing;
   site: SiteContent;
   dateStr: string;
+  photo?: Buffer;
 }) {
   const st = STATUS[listing.status] ?? STATUS.live;
   return (
@@ -58,7 +60,7 @@ export function ListingPdf({
           </Text>
         </View>
 
-        <Image style={S.img} src={path(listing.img)} />
+        {photo && <Image style={S.img} src={photo} cache={false} />}
 
         <Text style={S.name}>{listing.name}</Text>
         <Text style={S.meta}>
@@ -90,20 +92,13 @@ export function ListingPdf({
           </View>
         </View>
 
-        <Text style={S.verify}>4중 문서 검증 완료 — 등기부 · 감정가 · 관리비 3개년 · 개발 계획</Text>
-
         <View style={S.footer} fixed>
           <Text style={S.footTxt}>
-            {site.email} · {site.phone} · {site.address}
+            {isVerifiedOffice(site) ? `${site.email} · ${site.phone} · ${site.address}` : ""}
           </Text>
           <Text style={S.footTxt}>발행일 {dateStr}</Text>
         </View>
       </Page>
     </Document>
   );
-}
-
-function path(publicPath: string) {
-  // '/images/xxx.jpg' → public 디렉터리의 실제 파일 경로
-  return `./public${publicPath}`;
 }
