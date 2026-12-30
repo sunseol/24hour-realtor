@@ -1,11 +1,7 @@
 import type { MetadataRoute } from "next";
-import { getSite, isVerifiedOffice } from "@/lib/content";
 
-export default async function robots(): Promise<MetadataRoute.Robots> {
-  const site = await getSite();
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: isVerifiedOffice(site)
-      ? [{ userAgent: "*", allow: "/", disallow: ["/keystatic", "/api/keystatic"] }]
-      : [{ userAgent: "*", disallow: "/" }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/keystatic", "/api/keystatic"] }],
   };
 }
