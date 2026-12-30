@@ -36,7 +36,7 @@ export async function GET(
     const { id } = await ctx.params;
     const [listings, site] = await Promise.all([getListings(), getSite()]);
     const listing = visibleListings(listings, site).find(
-      (l) => l.id.toLowerCase() === decodeURIComponent(id).toLowerCase()
+      (l) => l.id === decodeURIComponent(id)
     );
     if (!listing) {
       return new Response("Listing not found", { status: 404, headers: { "Cache-Control": "no-store" } });

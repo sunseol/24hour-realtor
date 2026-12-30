@@ -9,13 +9,13 @@ import { getListings, getSite, isVerifiedOffice, visibleListings } from "@/lib/c
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const [all, site, { id }] = await Promise.all([getListings(), getSite(), params]);
-  const listing = visibleListings(all, site).find(item => item.id.toLowerCase() === decodeURIComponent(id).toLowerCase());
+  const listing = visibleListings(all, site).find(item => item.id === decodeURIComponent(id));
   return { title: listing && isVerifiedOffice(site) ? `${listing.name} | ${site.officeName}` : "사무소 정보 확인 중" };
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const [all, site, { id }] = await Promise.all([getListings(), getSite(), params]);
-  const listing = visibleListings(all, site).find(item => item.id.toLowerCase() === decodeURIComponent(id).toLowerCase());
+  const listing = visibleListings(all, site).find(item => item.id === decodeURIComponent(id));
   if (!listing) notFound();
   const facts = [
     ["매물 종류", listing.type], ["거래 방식", listing.trade], ["전용면적", listing.area],
